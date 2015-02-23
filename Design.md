@@ -1,0 +1,3 @@
+The implementation will be a section of the IFA website, it will be entirely static.  Ultimately, we should be aiming to have the EFF either adopt our list or make their own copy.  So we should try to follow their general design of their [Secure Messaging Scorecard](https://www.eff.org/secure-messaging-scorecard) and [Who Has Your Back](https://www.eff.org/who-has-your-back-2014).
+
+There are two ways of listing feature support, one which tries to explain the security of the browser in a more meta level or one which simply lists standards.
