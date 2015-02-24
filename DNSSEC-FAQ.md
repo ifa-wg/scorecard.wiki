@@ -16,7 +16,7 @@ DNSSEC is Cryptographically Weak
 --------------------------------
 > The deployed system is littered with 1024-bit keys.
 
-1024 bit keys were chosen to reduce packet size and are rotated every 3 months.  Researchers recently [proposed a hypothetical device](http://www.tau.ac.il/~tromer/papers/cbtwirl.pdf) that could crack a 1024 bit key in 1 year given 10 million dollars.  A simple analysis would 
+1024 bit keys were chosen to reduce packet size and are rotated every 3 months.  They will presumably increase key sizes or switch to ECC when the cost of attacking a 1KB key becomes feasible 
 
 > A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
