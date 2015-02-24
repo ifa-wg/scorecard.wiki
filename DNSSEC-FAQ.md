@@ -20,7 +20,7 @@ DNSSEC is Cryptographically Weak
 
 > A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-And in 10-20 years we will have to switch over to cryptographic methods that can withstand factoring by quantum computers, which means replacing both ECC and discrete log public key crypto.  Algorithmic agility is a must and  DNSSEC needs improvement in this area.
+And in another ~20 years we will have to replace both ECC and discrete log public key crypto switch over to something that can withstand quantum computers.  Algorithmic agility is a must and DNSSEC needs improvement in this area.  It's not a reason for abandoning the standard entirely.
 
 DNSSEC is Expensive To Adopt
 ----------------------------
