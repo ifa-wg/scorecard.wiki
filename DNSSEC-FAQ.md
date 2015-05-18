@@ -10,15 +10,17 @@ DNSSEC is a Government-Controlled PKI
 -------------------------------------
 > Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
 
-**DANE/TLSA is more secure than the existing certificate authority system.**   If you control the DNS record for a domain, you can obtain a certificate from a certificate authority.  Gaddafi wouldn't even have had to pay for a certificate for Bit.ly:
+**DANE/TLSA is more secure than the existing certificate authority system.** 
+
+The problem with this argument is that if you control the DNS record for a domain, you can obtain a certificate from a certificate authority.  Gaddafi could have gotten a CA certificate for Bit.ly without DANE:
 
 1. Switch the nameservers to ns.gaddafi.ly (which recursively resolves to the correct nameservers).
-2. Use the CNAME domain ownership validation from [Comodo's Instant SSL](https://www.instantssl.com/free-ssl-certificate.html).
+2. Use the CNAME or TXT domain ownership validation (like Comodo's free [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html)).
 3. Switch the nameservers back.
 
 On average, the system is *more* secure because over 6,000 entities can issue a CA cert for any website. With DANE/TLSA you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you can choose a service provider like [EasyDNS](https://easydns.com) and not worry about GoDaddy issuing certificates.
 
-Let's also not forget `.bit`, `.p2p`, and other naming systems that *aren't* controlled by the government.  They need DANE to communicate TLS information to applications.
+This argument also ignores that Gaddafi could have simply taken control of the website directly.  However, `.bit`, `.p2p`, and other naming systems that *aren't* controlled by a government need DANE to communicate cryptographic information.  Otherwise they have to resort to hacks, such as local proxies.
 
 DNSSEC is Cryptographically Weak
 --------------------------------
@@ -57,13 +59,13 @@ While it was originally envisioned that DNSSEC validation would be performed by 
 DANE is Slow
 ------------
 ### Discussion
-Adam Langley (a Google Chrome developer) [makes the argument](https://www.imperialviolet.org/2015/01/17/notdane.html) that validating all responses is implausible, 
+Adam Langley (a Google Chrome developer) [makes the argument](https://www.imperialviolet.org/2015/01/17/notdane.html) that validating all responses is implausible because it's slow: 
 
 >... we probably still wouldn't implement [using DANE to invalidate a CA certificate] because each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit.
 
 We don't quite understand this argument, a properly designed DNS server will return all those extra lookups in the Additional Information response, without multiple lookup round trips.  The CloudFlare blogpost mentions that they've been able to keep the average response to 512 bytes, small enough to fit into a single packet.
 
-It's probably a bad idea, but if their primary concern is invalidating a CA certificate, then one could accept the CA certificate until the DNSSEC signed response can be loaded?  Cookies would leak, but if we are assuming a world with caching (or key pinning) we could prevent important information from being leaked.  We are talking about <1 second wait, you could block most user interactions.
+It's probably a bad idea, but if their primary concern is invalidating a CA certificate, then one could accept the CA certificate until the DNSSEC signed response can be loaded?  Cookies would leak, but if we are assuming a world with caching (or key pinning) we could prevent important information from being leaked.  We are talking about <1 second wait, you could block most user interactions....
 
 TODO:
 * Talk to implementors (CloudFlare ?) to see if they have been able to push overhead to acceptable levels.
