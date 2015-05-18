@@ -77,15 +77,14 @@ There is a standard for authenticated NXDOMAIN that does not leak information (k
 
 DNSSEC is Architecturally Unsound
 ---------------------------------
->> The function in question [security] can completely and correctly be implemented only with the knowledge and help of the application standing at the end points of the communication system. Therefore, providing that questioned function [security] as a feature of the communication system itself is not possible.
->
+
 > A casual look at the last 20 years of security history backs this up: effective security is almost invariably application-level and receives no real support from the network itself.
 >
 >There’s a simple reason for this: security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet. We all know what to expect: a frankensystem that decisively solves no problems while imposing painful tradeoffs and concessions on everyone. How could US government IT not love it?
 
-DNSSEC enables TLDs and domain owners to cryptographically sign their records and applications to validate their correctness.  For most TLDs, DNS is a government controlled naming system but `.bit`, and `.p2p` do not rely on governmental entities *and we need an API for communicating TLS information*.  
+DNSSEC enables TLDs and domain owners to cryptographically sign their records and applications to validate their correctness.  *What else do you want it do?*
 
-Certificate pinning and triangulation/WoT systems (like Convergence or Perspectives) are useful and worth doing.  We would also support a system for countering governmental revocation of traditional domains.  But trying to kill off DNSSEC just because you don't like the predominant naming system is a really bad idea.
+Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives), and privacy are all useful and worth doing.  But it's stupid to try and kill off DNSSEC just because it doesn't offer these things!  Furthermore, `.bit`, and `.p2p` do not need many of these additional features and DANE gives us interface for communicating TLS information.
 
 The Best Alternative is to Do Nothing
 -------------------------------------
