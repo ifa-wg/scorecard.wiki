@@ -24,11 +24,11 @@ DNSSEC is Cryptographically Weak
 --------------------------------
 > The deployed system is littered with 1024-bit keys.
 
-1024 bit keys were chosen to reduce response sizes and are rotated every 3 months.  They will presumably increase key sizes or switch to ECC when the cost of attacking a 1Kb key becomes feasible.  CloudFlare is experimenting with ECC based signatures and it's [apparently going well](https://blog.cloudflare.com/dnssec-done-right/).
+1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  They will presumably increase key sizes or switch to ECC when the cost of attacking a 1Kb key becomes feasible.  CloudFlare is experimenting with ECC based signatures and it's [apparently going well](https://blog.cloudflare.com/dnssec-done-right/).  And while we aren't privy to the NSA's budget, it's probably less expensive to crack a CA or a website's server than factoring a 1Kb key.
 
 > A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-And in another ~20 years we will have to replace both ECC and discrete log crypto with something that can withstand quantum attacks.  DNSSEC needs improvement in terms of algorithmic agility but (as mentioned previously) [CloudFlare is experimenting with ECC crypto](https://blog.cloudflare.com/dnssec-done-right/).
+And in another ~20 years we will have to replace both elliptic curve and discrete log cryptography with something that can withstand quantum attacks.  DNSSEC needs improvement in terms of algorithmic agility but (as mentioned previously) [CloudFlare is experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/).
 
 ### Discussion
 
