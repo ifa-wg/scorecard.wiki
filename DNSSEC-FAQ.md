@@ -52,21 +52,22 @@ Security requires added complexity and any engineer worth their salt understands
 
 DNSSEC is Incomplete
 --------------------
-While it was originally envisioned that DNSSEC validation would be performed by ISPs, this was based on an antiquated deployment model.  We cannot and should not nail our trust model to trusting, modems, routers, or ISPs to maintain a secure DNS server: client side validation is a must.
+While it was originally envisioned that DNSSEC validation would be performed by ISPs, this was based on an antiquated deployment model.  The trust model shouldn't require ISP to maintain a secure DNS server, client side validation is a must.
 
 DANE is Slow
 ------------
 ### Discussion
-Adam Langley (a Google Chrome developer) [makes the argument](https://www.imperialviolet.org/2015/01/17/notdane.html) that validating all responses is implausible because 
+Adam Langley (a Google Chrome developer) [makes the argument](https://www.imperialviolet.org/2015/01/17/notdane.html) that validating all responses is implausible, 
 
 >... we probably still wouldn't implement [using DANE to invalidate a CA certificate] because each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit.
 
-Part of his concern is the size of the records, which ECC can help with.  However, if their primary concern is invalidating a CA certificate, then why not accept the CA certificate until the DNSSEC signed response can be loaded?  We are talking about <1 second wait, you could block most user interactions.
+We don't quite understand this argument, a properly designed DNS server will return all those extra lookups in the Additional Information response, without multiple lookup round trips.  The CloudFlare blogpost mentions that they've been able to keep the average response to 512 bytes, small enough to fit into a single packet.
+
+It's probably a bad idea, but if their primary concern is invalidating a CA certificate, then one could accept the CA certificate until the DNSSEC signed response can be loaded?  Cookies would leak, but if we are assuming a world with caching (or key pinning) we could prevent important information from being leaked.  We are talking about <1 second wait, you could block most user interactions.
 
 TODO:
-* Figure out how much info would leak.
-* Overhead from additional calls to validate the response?
-* Overhead from encryption and whether ECC can get this to an acceptable level.
+* Talk to implementors (CloudFlare ?) to see if they have been able to push overhead to acceptable levels.
+* Try to get more insight into the argument that is being made.
 
 DNSSEC Leaks Information
 ------------------------
@@ -104,6 +105,6 @@ An argument to continue on with insecure DNS is as stupid as arguments to keep t
 
 > A special ring of Robot Hell is reserved for anti-NSA features that admit to feasibile but complicated or costly attacks. NSA’s primary objective isn’t to subvert the Internet. NSA’s primary objective isn’t even to catch terrorists. NSA’s primary objective is to secure more budget for NSA. So long as Internet attacks remain feasible, it’s actually in their best interests for those attacks to be made more complicated. Complexity motivates bigger appropriations and increases their headcount. And the harder it is for organizations other than NSA to launch an attack, the better.
 
-A "do nothing" stance is beyond idiotic: it is a vote to allow China, the NSA, and others to perpetuate a range of attacks against civil society.  DNSSEC makes many of those attacks infeasible for sites on traditional TLDs and gives decentralized domain name systems such as Namecoin's `.bit` and BitShares' `.p2p` the ability to communicate TLS information to applications.
+A "do nothing" stance is beyond idiotic: it is a vote to allow China, the NSA, and others to perpetuate a range of attacks against civil society.  We cannot attain perfect security, but we can make attacks more expensive.  DNSSEC makes many of those attacks infeasible for all but the most elite of attacks.  It also gives Namecoin's `.bit` (a naming system that does not rely on third party trust) the ability to communicate TLS information to applications.
 
 DNS provides a remote function interface to the internet, the largest information system ever created.  We should do whatever we can to secure BGP and other layers of the network stack, but securing DNS is the first step.
