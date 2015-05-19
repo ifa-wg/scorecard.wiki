@@ -88,7 +88,7 @@ DNSSEC is Architecturally Unsound
 
 **DNSSEC is a DNS authentication standard that does one thing: it enables TLDs and domain owners to cryptographically sign their records and for applications to validate their correctness.** 
 
-Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives), lookup privacy, and a naming systems that avoid governmental control of the root (like `.bit` and `.p2p`) are all useful and worth doing, but they have little bearing on DNSSEC's core functionality.  Indeed, `.bit` and `.p2p` need a standard for communicating  cryptographically verified DNS records.  As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
+Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives), lookup privacy, and naming systems that avoid governmental control of the root (like `.bit` and `.p2p`) are all useful and worth doing, but they have little bearing on DNSSEC's core functionality.  Indeed, `.bit` and `.p2p` need a standard for communicating  cryptographically verified DNS records.  As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
 
 > ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries, while this talk — alas — does not.
 
