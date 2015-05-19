@@ -1,5 +1,7 @@
 Preliminary rebuttal to common arguments against DNSSEC.  It primarily responds to the [Against DNSSEC](http://sockpuppet.org/blog/2015/01/15/against-dnssec/) blog post that received some attention on Hacker News.
 
+Probably rename to "For DNSSEC" with *Debunking DNSSEC FUD* subtitle.
+
 DNSSEC is Unnecessary
 ---------------------
 > All secure crypto on the Internet assumes that the DNS lookup from names to IP addresses are insecure. Securing those DNS lookups therefore enables no meaningful security. 
