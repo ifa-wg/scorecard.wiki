@@ -6,7 +6,7 @@ DNSSEC is Unnecessary
 
 **DNS without DNSSEC is just as bad as telnet, FTP, and HTTP.**
 
-This argument **utter** bullshit and the reason this counter post exists.  If MITM attacks enabled by insecure DNS wasn't a problem then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide authenticated DNS information undermines the Internet's ability to securely communicate information.
+If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the Internet's ability to securely communicate information.
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
