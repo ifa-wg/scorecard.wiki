@@ -26,29 +26,23 @@ This argument also ignores that Gaddafi could have simply taken control of the w
 
 DNSSEC is Cryptographically Weak
 --------------------------------
-> The deployed system is littered with 1024-bit keys.
+> The deployed system is littered with 1024-bit keys. ... A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  They will presumably increase key sizes or switch to ECC when the cost of attacking a 1Kb key becomes feasible.  CloudFlare is experimenting with ECC based signatures and it's [apparently going well](https://blog.cloudflare.com/dnssec-done-right/).  And while we aren't privy to the NSA's budget, it's probably less expensive to crack a CA or a website's server than factoring a 1Kb key.
+**We can migrate to ECC.**
 
-> A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
+1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  They will presumably increase key sizes or switch to ECC when the cost of attacking a 1Kb key becomes feasible.  CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  And while we aren't privy to the NSA's budget, it's probably less expensive to crack a CA or a website's server than factoring a 1Kb key.
 
-And in another 20 years we will have to replace both elliptic curve and discrete log cryptography with something that can withstand quantum attacks.  DNSSEC could improve its algorithmic agility but in [CloudFlare's experiment with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/), they found only a single major validating resolver that choked on ECC signatures.
+And in another 20 years we will have to replace both elliptic curve and discrete log cryptography with something that can withstand quantum attacks.  DNSSEC could use some improvements in terms of algorithmic agility, but it's not a show stopper.
 
 TODO: Find threat model for 1Kb key rotation, future plans to transition to ECC?
 
 DNSSEC is Hard
 --------------
-While we are sympathetic to technical challenges, the right response is to improve the standard.  DNSSEC is on it's third revision and is seeing real world deployments: over 2/3 of TLDs are signed and DNS service providers are getting into the act as well.
-
-But there are more asinine arguments, like the following:
-
->Today, DNS lookups either succeed or fail. And there are generally two reasons a lookup fails: the name doesn’t exist, or the requester lacks connectivity to the Internet. Network software is built around those assumptions.
-
-That was a mistake and accumulating more technical debt is **not** the right answer.
-
-DNSSEC is Expensive To Deploy
------------------------------
 > DNSSEC is harder to deploy than TLS. TLS is hard to deploy (look how many guides sysadmins and devops teams write to relate their experience doing it). It’s not hard to find out what a competent devops person makes. Do the math.
+
+**Over 2/3 of TLDs are signed and DNS service providers are getting into the act as well.**
+
+While we are sympathetic to technical challenges, the right response is to improve the standard.  DNSSEC is on it's third revision and is seeing real world deployments.
 
 Security requires added complexity and any engineer worth their salt understands the folly of clean-slate solutions.  Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can make it easier and more foolproof to deploy, *and we will*.
 
@@ -66,13 +60,11 @@ A local DNSSEC validating resolver would defend against this and the other attac
 
 DNSSEC is Slow
 ---------------
-Adam Langley (a Google Chrome developer) [makes the argument](https://www.imperialviolet.org/2015/01/17/notdane.html) that validating all responses is implausible because:
-
->... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit.
+>... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
 **If a website really cares about speed, they can use DNSSEC in such a way that it won't add additional latency.**
 
-A properly designed DNS server should return all those "extra lookups" in the Additional Information response, without multiple trips.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet. 
+A properly designed DNS server should return all those "extra lookups" in the Additional Information response, without multiple round-trips to the client.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet. 
 
 TODO: validate the above with someone from CloudFlare?
 
@@ -80,9 +72,9 @@ DNSSEC Leaks Information
 ------------------------
 > For everyone who accepts the default, every hostname in their DNS zones are public information. This works for the kind of person who works on standardizing DNS extensions, because their hostnames are things like “dec-multia-in-my-basement.greybeard.com”. It does not work so well for Bank of America.
 
-**There is a standard for authenticated NXDOMAIN responses in such a way that does not leak information (known as NSEC3).**
+**There is a standard (NSEC3) for performing authenticated NXDOMAIN responses in such a way that does not leak information.**
 
-CloudFlare has an [interesting hack](https://blog.cloudflare.com/dnssec-done-right/) that reduces the overhead of authenticated denial-of-existence responses.
+Bank of American can certainly afford to pay someone to setup such responses and CloudFlare has an [interesting hack](https://blog.cloudflare.com/dnssec-done-right/) that reduces overhead.
 
 DNSSEC is Architecturally Unsound
 ---------------------------------
@@ -90,7 +82,7 @@ DNSSEC is Architecturally Unsound
 >
 >There’s a simple reason for this: security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet. We all know what to expect: a frankensystem that decisively solves no problems while imposing painful tradeoffs and concessions on everyone. How could US government IT not love it?
 
-**DNSSEC enables TLDs and domain owners to cryptographically sign their records and for applications to validate their correctness, *what else could you want from a DNS authentication standard?*** 
+**DNSSEC is a DNS authentication standard that does one thing: it enables TLDs and domain owners to cryptographically sign their records and for applications to validate their correctness.** 
 
 Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives), lookup privacy, and a naming system that avoids governmental control (like `.bit` and `.p2p`) are all useful and worth doing, but they have little bearing on DNSSEC's core functionality.  Indeed, `.bit` and `.p2p` need a standard for communicating  cryptographically verified DNS records.  As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
 
