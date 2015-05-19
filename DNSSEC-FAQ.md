@@ -12,9 +12,9 @@ If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Bloc
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
-> Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
-
 **DANE/TLSA is more secure than the existing certificate authority system.** 
+
+> Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
 
 The problem with this argument is that if you control the DNS record for a domain, you can obtain a certificate from a certificate authority.  Gaddafi could have gotten a CA certificate for Bit.ly without DANE:
 
