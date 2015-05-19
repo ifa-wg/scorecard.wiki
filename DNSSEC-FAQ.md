@@ -40,7 +40,7 @@ DNSSEC is Hard
 --------------
 > DNSSEC is harder to deploy than TLS. TLS is hard to deploy (look how many guides sysadmins and devops teams write to relate their experience doing it). It’s not hard to find out what a competent devops person makes. Do the math.
 
-**Over 2/3 of TLDs are signed and DNS service providers are getting into the act as well.**
+**Over 2/3 of TLDs are signed and DNS service providers are getting into the act.**
 
 While we are sympathetic to technical challenges, the right response is to improve the standard.  DNSSEC is on it's third revision and is seeing real world deployments.
 
