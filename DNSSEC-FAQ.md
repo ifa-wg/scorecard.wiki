@@ -50,7 +50,7 @@ DNSSEC is Incomplete/Doesn't Prevent MITM Attacks
 -------------------------------------------------
 > DNSSEC doesn’t secure browser DNS lookups.
 
-**Computers are fast enough that clients can and should perform validation locally.**
+**Computers are fast enough now that clients can and should perform validation locally.**
 
 We agree with Ptacek in that the trust model shouldn't require the ISP or our routers to maintain a secure DNS server.  While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.
 
@@ -62,9 +62,9 @@ DNSSEC is Slow
 ---------------
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-**If a website really cares about speed, they can use DNSSEC in such a way that it won't add additional latency.**
+**DNSSEC doesn't have to incur additional latency.**
 
-A properly designed DNS server should return all those "extra lookups" in the Additional Information response, without multiple round-trips to the client.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet. 
+A properly designed DNS server should return all those "extra lookups" in the Additional Information response, without multiple round-trips to the client.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
 
 TODO: validate the above with someone from CloudFlare?
 
@@ -90,25 +90,24 @@ Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives
 
 The Best Alternative is to Do Nothing
 -------------------------------------
+> ... “Do nothing” is also a viable option; it’s what we’ve been doing for 20+ years. The burden of proof should be on anyone suggesting we change a core Internet protocol.
 
-**A "do nothing" stance is beyond idiotic: it is a vote to allow China, the NSA, and others to perpetuate a range of attacks against civil society.**
+**A "do nothing" stance is reprehensible: it is a vote to allow governments to perpetuate a range of attacks aimed at damaging civil society.**
+
+Doing *nothing* is not an option: an insecure domain name system threatens the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
 
 > The Internet loses nothing if it declares a TKO on DNSSEC and starts fresh. There are better DNS security proposals circulating already. They tend to start at the browser and work their way back to the roots. Support those proposals, and keep DNSSEC code off your servers.
 
-What are these proposals and what are the chances of them being adopted?  We like DNSCurve's privacy enhancements, but the two technologies serve different purposes.  DNSSEC provides DNS authentication and is usable *right now*.
+DNSSEC provides DNS authentication and is usable *right now*.  What are these proposals and what are the chances of them being adopted?  We like DNSCurve's privacy enhancements, but the two technologies serve different purposes.  
 
-> ... “Do nothing” is also a viable option; it’s what we’ve been doing for 20+ years. The burden of proof should be on anyone suggesting we change a core Internet protocol.
->
-> **What’s the alternative to DNSSEC?**
->
-> Do nothing. The DNS does not urgently need to be secured.
->
-> All effective security on the Internet assumes that DNS lookups are unsafe. If this bothers people from a design perspective, they should consider all the other protocol interactions in TCP/IP that aren’t secure: BGP4 advertisements, IP source addresses, ARP lookups. Clearly there is some point in the TCP/IP stack where we must draw a line and say “security and privacy are built above this layer”. The argument against DNSSEC simply says the line should be drawn somewhere higher than the DNS.
+> A special ring of Robot Hell is reserved for anti-NSA features that admit to feasibile but complicated or costly attacks.
 
-An argument to continue on with insecure DNS is as stupid as arguments to keep telnet and FTP because they were simpler.  Doing *nothing* is not an option: an insecure domain name system threatens the security of the entire internet.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
+We cannot attain perfect security, but we can make attacks more expensive.  DNSSEC makes many of those attacks infeasible for all but the most elite of attackers.   It also gives Namecoin's `.bit` (which is capable of resisting attacks by the NSA) an interface to communicate cryptographic information to applications.  
 
-> A special ring of Robot Hell is reserved for anti-NSA features that admit to feasibile but complicated or costly attacks. NSA’s primary objective isn’t to subvert the Internet. NSA’s primary objective isn’t even to catch terrorists. NSA’s primary objective is to secure more budget for NSA. So long as Internet attacks remain feasible, it’s actually in their best interests for those attacks to be made more complicated. Complexity motivates bigger appropriations and increases their headcount. And the harder it is for organizations other than NSA to launch an attack, the better.
+> NSA’s primary objective isn’t to subvert the Internet. NSA’s primary objective isn’t even to catch terrorists. NSA’s primary objective is to secure more budget for NSA. So long as Internet attacks remain feasible, it’s actually in their best interests for those attacks to be made more complicated. Complexity motivates bigger appropriations and increases their headcount. And the harder it is for organizations other than NSA to launch an attack, the better.
 
-We cannot attain perfect security, but we can make attacks more expensive.  DNSSEC makes many of those attacks infeasible for all but the most elite of attackers.  It also gives Namecoin's `.bit` (which is capable of resisting attacks by the NSA) an interface to communicate cryptographic information to applications.
+Following this logic would lead us to giving up all together, since no client system can defend against an attacker with unlimited resources.  
 
-DNS provides a remote function interface to the internet, the largest information system ever created.  We should do whatever we can to secure BGP and other layers of the network stack, but securing DNS is the first step.
+> If this bothers people from a design perspective, they should consider all the other protocol interactions in TCP/IP that aren’t secure: BGP4 advertisements, IP source addresses, ARP lookups. Clearly there is some point in the TCP/IP stack where we must draw a line and say “security and privacy are built above this layer”. The argument against DNSSEC simply says the line should be drawn somewhere higher than the DNS.
+
+DNS provides a remote function interface to the internet, the largest information system ever created.  We should do whatever we can to secure BGP and other layers of the network stack (and there are proposals to do so) but securing DNS is the first step.
