@@ -18,19 +18,21 @@ DNSSEC is a Government-Controlled PKI
 
 If you control the DNS record for a domain, you can obtain a certificate from a certificate authority:
 
-1. Switch the nameservers to ns.gaddafi.ly (which recursively resolves to the correct nameservers).
-2. Use the CNAME or TXT domain ownership validation (Comodo's free [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html) has this "feature").
+1. Switch the nameservers to ns.gaddafi.ly.
+2. Use the CNAME or TXT domain ownership validation.
 3. Switch the nameservers back.
 
-On average, DANE is *more* secure than the traditional CA system because there are over 6,000 entities that can issue a CA cert for **any** website. With DANE/TLSA you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you can choose a service provider like [EasyDNS](https://easydns.com) and not worry about GoDaddy issuing certificates.
+You can try this yourself for free using Comodo's [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html).
 
 This argument also ignores how traditional TLDs are a government controlled naming system; Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) you still need a way to cryptographically sign DNS records.
+
+But even for traditional domains, DANE/TLSA is *more* secure than the traditional CA system because there are over 6,000 entities that can issue a CA cert for **any** website. With DANE you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you don't have to worry about GoDaddy issuing certificates for your domain.
 
 DNSSEC is Cryptographically Weak
 --------------------------------
 > The deployed system is littered with 1024-bit keys. ... A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-**1Kb keys are temporary, will be replaced with ECC.**
+**1Kb keys are temporary and will be replaced with ECC.**
 
 1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  The threat model assumes that it takes a year to factor a 1Kb key and the plan is to move migrate to ECC as soon as possible.  CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in a year would cost tens of millions of dollars, far more than hacking into a CA or a website's server.
 
