@@ -30,13 +30,11 @@ DNSSEC is Cryptographically Weak
 --------------------------------
 > The deployed system is littered with 1024-bit keys. ... A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-**We can migrate to ECC.**
+**1Kb is temporary, pending migration to ECC.**
 
-1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  They will presumably increase key sizes or switch to ECC when the cost of attacking a 1Kb key becomes feasible.  CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  And while we aren't privy to the NSA's budget, it's probably less expensive to crack a CA or a website's server than factoring a 1Kb key.
+1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  The threat model assumes that it takes a year to factor a 1Kb key and the plan is to move migrate to ECC as soon as possible.  CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in a year would cost tens of millions of dollars, far more than hacking into a CA or a website's server.
 
-And in another 20 years we will have to replace both elliptic curve and discrete log cryptography with something that can withstand quantum attacks.  DNSSEC could use some improvements in terms of algorithmic agility, but it's not a show stopper.
-
-TODO: Find threat model for 1Kb key rotation, future plans to transition to ECC?
+In another 20 years we will have to replace both elliptic curve and discrete log cryptography with something that can withstand quantum attacks.  DNSSEC could use some improvements in terms of algorithmic agility, but it's by no means a show stopper.
 
 DNSSEC is Hard
 --------------
@@ -64,11 +62,13 @@ DNSSEC is Slow
 ---------------
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-**DNSSEC doesn't have to incur additional latency.**
+**Say something accurate here.**
 
-A properly designed DNS server should return all those "extra lookups" in the Additional Information response, without multiple round-trips to the client.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
+A properly designed DNS server should return all those extra lookups in the Additional Information response, without multiple round-trips to the client.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
 
-TODO: validate the above with someone from CloudFlare?
+TODO:
+
+> ... one or two more DNS roundtrips depending on setup. If the TLSA records are in the same zone as the Address record it is one, if it is in a sub-zone then it is two. 
 
 DNSSEC Leaks Information
 ------------------------
