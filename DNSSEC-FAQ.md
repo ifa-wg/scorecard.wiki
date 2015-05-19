@@ -4,7 +4,7 @@ DNSSEC is Unnecessary
 ---------------------
 > All secure crypto on the Internet assumes that the DNS lookup from names to IP addresses are insecure. Securing those DNS lookups therefore enables no meaningful security. 
 
-** DNS without DNSSEC is just as bad as telnet, FTP, and HTTP.**
+**DNS without DNSSEC is just as bad as telnet, FTP, and HTTP.**
 
 This argument **utter** bullshit and the reason this counter post exists.  If MITM attacks enabled by insecure DNS wasn't a problem then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide authenticated DNS information undermines the Internet's ability to securely communicate information.
 
