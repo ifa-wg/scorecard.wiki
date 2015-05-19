@@ -17,7 +17,7 @@ DNSSEC is a Government-Controlled PKI
 The problem with this argument is that if you control the DNS record for a domain, you can obtain a certificate from a certificate authority.  Gaddafi could have gotten a CA certificate for Bit.ly without DANE:
 
 1. Switch the nameservers to ns.gaddafi.ly (which recursively resolves to the correct nameservers).
-2. Use the CNAME or TXT domain ownership validation (like Comodo's free [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html)).
+2. Use the CNAME or TXT domain ownership validation (Comodo's free [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html) has this "feature").
 3. Switch the nameservers back.
 
 On average, the system is *more* secure because over 6,000 entities can issue a CA cert for any website. With DANE/TLSA you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you can choose a service provider like [EasyDNS](https://easydns.com) and not worry about GoDaddy issuing certificates.
