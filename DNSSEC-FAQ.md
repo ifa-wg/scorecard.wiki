@@ -1,4 +1,4 @@
-Preliminary rebuttal to common arguments against DNSSEC.  It primarily responds to the [Against DNSSEC](http://sockpuppet.org/blog/2015/01/15/against-dnssec/) blog post that received some attention on Hacker News.
+Preliminary rebuttal to common arguments against DNSSEC.  It's a direct response to [Against DNSSEC](http://sockpuppet.org/blog/2015/01/15/against-dnssec/), a blog post that received some attention on Hacker News and represents an amalgamation of bad analysis from DJB and Marlinspike.
 
 Probably rename to "For DNSSEC" with *Debunking DNSSEC FUD* subtitle.
 
