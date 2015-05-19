@@ -12,19 +12,19 @@ If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Bloc
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
-**DANE/TLSA is more secure than the existing certificate authority system.** 
-
 > Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
 
-The problem with this argument is that if you control the DNS record for a domain, you can obtain a certificate from a certificate authority.  Gaddafi could have gotten a CA certificate for Bit.ly without DANE:
+**Gaddafi could have gotten a CA certificate for Bit.ly without DANE.**
+
+If you control the DNS record for a domain, you can obtain a certificate from a certificate authority:
 
 1. Switch the nameservers to ns.gaddafi.ly (which recursively resolves to the correct nameservers).
 2. Use the CNAME or TXT domain ownership validation (Comodo's free [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html) has this "feature").
 3. Switch the nameservers back.
 
-On average, the system is *more* secure because over 6,000 entities can issue a CA cert for any website. With DANE/TLSA you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you can choose a service provider like [EasyDNS](https://easydns.com) and not worry about GoDaddy issuing certificates.
+On average, DANE is *more* secure than the traditional CA system because there are over 6,000 entities that can issue a CA cert for **any** website. With DANE/TLSA you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you can choose a service provider like [EasyDNS](https://easydns.com) and not worry about GoDaddy issuing certificates.
 
-This argument also ignores that Gaddafi could have simply taken control of the website directly.  However, `.bit`, `.p2p`, and other naming systems that *aren't* controlled by a government need DANE to communicate cryptographic information.  Otherwise they have to resort to hacks, such as local proxies.
+This argument also ignores how traditional TLDs are a government controlled naming system; Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) you still need a way to cryptographically sign DNS records.
 
 DNSSEC is Cryptographically Weak
 --------------------------------
