@@ -70,6 +70,8 @@ TODO:
 
 > ... one or two more DNS roundtrips depending on setup. If the TLSA records are in the same zone as the Address record it is one, if it is in a sub-zone then it is two. 
 
+Maybe say something about caching?
+
 DNSSEC Leaks Information
 ------------------------
 > For everyone who accepts the default, every hostname in their DNS zones are public information. This works for the kind of person who works on standardizing DNS extensions, because their hostnames are things like “dec-multia-in-my-basement.greybeard.com”. It does not work so well for Bank of America.
