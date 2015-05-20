@@ -10,11 +10,13 @@ DNSSEC is Unnecessary
 
 If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the Internet's ability to securely communicate information.
 
+See [DNSSEC is Architecturally Unsound](#DNSSEC is Architecturally Unsound) for discussion on how DNSSEC and DANE relate to proposals for certificate pinning, certificate triangulation (i.e. Convergence), and lookup privacy (i.e. DNSCurve).
+
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
 > Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
 
-**Gaddafi could have gotten a CA certificate for Bit.ly without DANE.**
+**Gaddafi could have gotten a CA certificate for Bit.ly without DNSSEC.**
 
 If you control the DNS record for a domain, you can obtain a certificate from a certificate authority:
 
@@ -24,9 +26,9 @@ If you control the DNS record for a domain, you can obtain a certificate from a 
 
 You can try this yourself for free using Comodo's [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html).
 
-This argument also ignores how traditional TLDs are a government controlled naming system; Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) you still need a way to cryptographically sign DNS records.
+If anything, DNSSEC would allow one to prove that the .ly registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) *you still need a standard for cryptographically signing DNS records*.
 
-But even for traditional domains, DANE/TLSA is *more* secure than the traditional CA system because there are over 6,000 entities that can issue a CA cert for **any** website. With DANE you only have to trust ICANN, the country you purchased your TLD from, and your DNS service provider to issue TLS certificates for your domain.  This isn't perfect, but at least you don't have to worry about GoDaddy issuing certificates for your domain.
+And compared to the traditional CA system, DANE/TLSA is *more* secure!  There are over 6,000 entities that can issue a CA cert for **any** website. With DANE, you only have to trust ICANN, the country you TLD resides in, and your DNS service provider.  This isn't perfect, but at least you don't have to worry about GoDaddy issuing certificates for your domain (unless you're [dumb enough](http://arstechnica.com/tech-policy/2012/02/secret-service-asks-for-shutdown-of-legit-website-over-user-content-godaddy-complies/) to buy your domain from GoDaddy).
 
 DNSSEC is Cryptographically Weak
 --------------------------------
@@ -56,19 +58,17 @@ DNSSEC is Incomplete/Doesn't Prevent MITM Attacks
 
 While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will eliminate all known DNS poisoning attacks and defend against MITM attacks perpetrated by a malicious network.
 
-DNSSEC is Slow
+DNSSEC (or maybe just DANE/TLSA?) is Slow
 ---------------
+WARNING: I wrote this based on some conjecture about the protocol, I need to actually research it/validate it with someone who understands it.
+
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-**Say something accurate here.**
+**Usually 1 additional round-trip, 0 when cached.** <- 1 additional round trip for DNSSEC or just DANE/TLSA?
 
-A properly designed DNS server should return all those extra lookups in the Additional Information response, without multiple round-trips to the client.  Furthermore, CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
+In most cases, validation shouldn't require any additional round-trips because most responses are cached. A properly designed DNS server should bundle information gleaned from additional round trips into a single response, without additional round-trips to the client.  <- And it should occur over backbone connections ... right?  For DANE, unless the TLSA record is stored in another zone, there is a limit to one additional round-trip. <- When does this actually happen?
 
-TODO:
-
-> ... one or two more DNS roundtrips depending on setup. If the TLSA records are in the same zone as the Address record it is one, if it is in a sub-zone then it is two. 
-
-Maybe say something about caching?
+CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
 
 DNSSEC Leaks Information
 ------------------------
@@ -86,9 +86,11 @@ DNSSEC is Architecturally Unsound
 
 **DNSSEC is a DNS authentication standard that does one thing: it enables TLDs and domain owners to cryptographically sign their records and for applications to validate their correctness.** 
 
-Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives), lookup privacy, and naming systems that avoid governmental control of the root (like `.bit` and `.p2p`) are all useful and worth doing, but they have little bearing on DNSSEC's core functionality.  Indeed, `.bit` and `.p2p` need a standard for communicating  cryptographically verified DNS records.  As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
+Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives) and lookup privacy (ala DNSCurve) are all useful and worth doing and DNSSEC should be seen as complementary to these efforts.  What none of these other standards offer is a method for TLDs and domain owners to sign their DNS records. As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
 
-> ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries, while this talk — alas — does not.
+> ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries.
+
+What is especially ironic is that TLDs that violate Zooko's triangle and are not controlled by a governmental entity (like `.bit` and `.p2p`) are dependent upon DNSSEC and DANE/TLSA as an interface to communicate valid certificates for domains!  Without it, they have to resort to system or application level SOCKS proxies.  
 
 The Best Alternative is to Do Nothing
 -------------------------------------
