@@ -64,9 +64,14 @@ WARNING: I wrote this based on random conjecture about the protocol, I need to a
 
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-**Usually 1 additional round-trip, 0 when cached.** <- 1 additional round trip for DNSSEC or just DANE/TLSA?
+**Usually X additional round-trip(s), 0 when cached.**
 
-In most cases, validation shouldn't require any additional round-trips because most responses are cached. A properly designed DNS server should bundle information gleaned from additional round trips into a single response, without additional round-trips to the client.  <- And it should occur over backbone connections ... right?  For DANE, unless the TLSA record is stored in another zone, there is a limit to one additional round-trip. <- When does this actually happen?
+In most cases, validation shouldn't require any additional round-trips because most responses are cached. A properly designed DNS server should bundle information gleaned from additional round trips into a single response, without additional round-trips to the client.  For DANE, unless the TLSA record is stored in another zone, there is a limit to one additional round-trip.
+
+TODO:
+* DNSSEC shouldn't require additional round-trips, just DANE/TLSA ... right?
+* Those should be occurring over backbone connections ... right?
+* It's rare to store TLSA record in another zone ... right?
 
 CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
 
