@@ -76,7 +76,7 @@ DNSSEC Leaks Information
 
 **There is a standard (NSEC3) for performing authenticated NXDOMAIN responses in such a way that does not leak information.**
 
-Bank of American can certainly afford to pay someone to setup such responses and CloudFlare has an [interesting hack](https://blog.cloudflare.com/dnssec-done-right/) that reduces overhead.
+*Note, CloudFlare has an [interesting hack](https://blog.cloudflare.com/dnssec-done-right/) that reduces overhead.*
 
 DNSSEC is Architecturally Unsound
 ---------------------------------
