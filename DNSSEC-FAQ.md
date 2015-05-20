@@ -50,13 +50,13 @@ While we are sympathetic to technical challenges, the right response is to impro
 
 Security requires added complexity and any engineer worth their salt understands the folly of clean-slate solutions.  Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can make it easier and more foolproof to deploy, *and we will*.
 
-DNSSEC is Incomplete/Doesn't Prevent MITM Attacks
--------------------------------------------------
-> DNSSEC doesn’t secure browser DNS lookups.
+DNSSEC Doesn't Protect Against MITM Attacks
+-------------------------------------------
+> DNSSEC doesn’t secure browser DNS lookups. ...a coffee-shop attacker would still be able to use DNS to man-in-the-middle browsers.
 
 **Computers are fast enough now that clients should perform validation locally.**
 
-While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will eliminate all known DNS poisoning attacks and defend against MITM attacks perpetrated by an attacker with control of the network.
+While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will defend against cache poisoning and MITM attacks.
 
 DNSSEC (or maybe just DANE/TLSA?) is Slow
 ---------------
