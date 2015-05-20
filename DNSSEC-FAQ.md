@@ -34,7 +34,7 @@ DNSSEC is Cryptographically Weak
 --------------------------------
 > The deployed system is littered with 1024-bit keys. ... A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-**1Kb keys are temporary and will be replaced with ECC.**
+**1Kb keys are temporary and will be replaced with 256-bit Elliptic Curve signatures.**
 
 1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  The threat model assumes that it takes a year to factor a 1Kb key and the plan is to move migrate to ECC as soon as possible.  CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in a year would cost tens of millions of dollars, far more than hacking into a CA or a website's server.
 
