@@ -54,11 +54,7 @@ DNSSEC is Incomplete/Doesn't Prevent MITM Attacks
 
 **Computers are fast enough now that clients can and should perform validation locally.**
 
-We agree with Ptacek in that the trust model shouldn't require the ISP or our routers to maintain a secure DNS server.  While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.
-
-> Even if DNSSEC was deployed universally and every zone on the Internet was signed, a coffee-shop attacker would still be able to use DNS to man-in-the-middle browsers.
-
-A local DNSSEC validating resolver would defend against this and the other attacks Ptacek's post links to.
+While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will eliminate all known DNS poisoning attacks and defend against MITM attacks perpetrated by a malicious network.
 
 DNSSEC is Slow
 ---------------
