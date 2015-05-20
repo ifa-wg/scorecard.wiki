@@ -10,7 +10,7 @@ DNSSEC is Unnecessary
 
 If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the Internet's ability to securely communicate information.
 
-See [DNSSEC is Architecturally Unsound](#DNSSEC is Architecturally Unsound) for discussion on how DNSSEC and DANE relate to proposals for certificate pinning, certificate triangulation (i.e. Convergence), and lookup privacy (i.e. DNSCurve).
+See [DNSSEC is Architecturally Unsound](#DNSSEC is Architecturally Unsound) for discussion on how DNSSEC and DANE/TLSA relate to proposals for key pinning, triangulation (i.e. Convergence), and lookup privacy (i.e. DNSCurve).
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
@@ -18,17 +18,17 @@ DNSSEC is a Government-Controlled PKI
 
 **Gaddafi could have gotten a CA certificate for Bit.ly without DNSSEC.**
 
-If you control the DNS record for a domain, you can obtain a certificate from a certificate authority:
-
-1. Switch the nameservers to ns.gaddafi.ly.
-2. Use the CNAME or TXT domain ownership validation.
+1. Switch the nameservers to `ns.gaddafi.ly`.
+2. Publish a [CNAME or TXT zone record to verify domain ownership][dcv].
 3. Switch the nameservers back.
 
-You can try this yourself for free using Comodo's [Instant SSL](https://www.instantssl.com/free-ssl-certificate.html).
+If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) *you still need a standard for cryptographically signing DNS records*.
 
-If anything, DNSSEC would allow one to prove that the .ly registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) *you still need a standard for cryptographically signing DNS records*.
+And compared to the traditional CA system, DANE/TLSA is *more* secure!  With DANE, you only have to trust ICANN, the country you TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
 
-And compared to the traditional CA system, DANE/TLSA is *more* secure!  There are over 6,000 entities that can issue a CA cert for **any** website. With DANE, you only have to trust ICANN, the country you TLD resides in, and your DNS service provider.  This isn't perfect, but at least you don't have to worry about GoDaddy issuing certificates for your domain (unless you're [dumb enough](http://arstechnica.com/tech-policy/2012/02/secret-service-asks-for-shutdown-of-legit-website-over-user-content-godaddy-complies/) to buy your domain from GoDaddy).
+Even domains that don't involve third party trust (such as `.bit` and `.p2p`) need DNSSEC and DANE/TLSA to interface with browsers and similar applications.
+
+[dcv]: https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv&csrMD5=676710B77CC74AB8639E45B501A893B5&csrSHA1=B8C9AD5468AFE4496330B3A7B1B1DDD8391CD081
 
 DNSSEC is Cryptographically Weak
 --------------------------------
@@ -54,13 +54,13 @@ DNSSEC is Incomplete/Doesn't Prevent MITM Attacks
 -------------------------------------------------
 > DNSSEC doesn’t secure browser DNS lookups.
 
-**Computers are fast enough now that clients can and should perform validation locally.**
+**Computers are fast enough now that clients should perform validation locally.**
 
-While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will eliminate all known DNS poisoning attacks and defend against MITM attacks perpetrated by a malicious network.
+While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will eliminate all known DNS poisoning attacks and defend against MITM attacks perpetrated by an attacker with control of the network.
 
 DNSSEC (or maybe just DANE/TLSA?) is Slow
 ---------------
-WARNING: I wrote this based on some conjecture about the protocol, I need to actually research it/validate it with someone who understands it.
+WARNING: I wrote this based on random conjecture about the protocol, I need to actually research it/validate it with someone who understands it.
 
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
@@ -90,7 +90,7 @@ Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives
 
 > ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries.
 
-What is especially ironic is that TLDs that violate Zooko's triangle and are not controlled by a governmental entity (like `.bit` and `.p2p`) are dependent upon DNSSEC and DANE/TLSA as an interface to communicate valid certificates for domains!  Without it, they have to resort to system or application level SOCKS proxies.  
+What is especially ironic is that TLDs that violate Zooko's triangle and are not controlled by a governmental entity (like `.bit` and `.p2p`) need DNSSEC and DANE/TLSA as an interface to communicate valid certificates for domains!
 
 The Best Alternative is to Do Nothing
 -------------------------------------
@@ -102,16 +102,10 @@ Doing *nothing* is not an option: an insecure domain name system threatens the s
 
 > The Internet loses nothing if it declares a TKO on DNSSEC and starts fresh. There are better DNS security proposals circulating already. They tend to start at the browser and work their way back to the roots. Support those proposals, and keep DNSSEC code off your servers.
 
-DNSSEC provides DNS authentication and is usable *right now*.  What are these proposals and what are the chances of them being adopted?  We like DNSCurve's privacy enhancements, but the two technologies serve different purposes.  
+DNSSEC provides DNS authentication and is usable *right now*.   We like DNSCurve's privacy enhancements, but it's not a replacement for DNSSEC.
 
-> A special ring of Robot Hell is reserved for anti-NSA features that admit to feasibile but complicated or costly attacks.
+TODO: What are these proposals and what are the chances of them being adopted? 
 
-We cannot attain perfect security, but we can make attacks more expensive.  DNSSEC makes many of those attacks infeasible for all but the most elite of attackers.   It also gives Namecoin's `.bit` (which is capable of resisting attacks by the NSA) an interface to communicate cryptographic information to applications.  
+> A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
 
-> NSA’s primary objective isn’t to subvert the Internet. NSA’s primary objective isn’t even to catch terrorists. NSA’s primary objective is to secure more budget for NSA. So long as Internet attacks remain feasible, it’s actually in their best interests for those attacks to be made more complicated. Complexity motivates bigger appropriations and increases their headcount. And the harder it is for organizations other than NSA to launch an attack, the better.
-
-Following this logic would lead us to giving up all together, since no client system can defend against an attacker with unlimited resources.  
-
-> If this bothers people from a design perspective, they should consider all the other protocol interactions in TCP/IP that aren’t secure: BGP4 advertisements, IP source addresses, ARP lookups. Clearly there is some point in the TCP/IP stack where we must draw a line and say “security and privacy are built above this layer”. The argument against DNSSEC simply says the line should be drawn somewhere higher than the DNS.
-
-DNS provides a remote function interface to the internet, the largest information system ever created.  We should do whatever we can to secure BGP and other layers of the network stack (and there are proposals to do so) but securing DNS is the first step.
+We cannot attain perfect security, but we can make attacks very expensive.  DNSSEC makes many of those attacks infeasible for all but the most elite of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals*, we can make it infeasible for the NSA or anyone else to perform arbitrary MITM attacks.  
