@@ -83,11 +83,9 @@ Zone enumeration basically means obtaining a list all of the subdomains for a do
 
 DNSSEC makes zone enumeration easier because when someone requests a non-existent domain, the DNS server must **prove** that the domain does not exist.  Normally it does this by providing the client with a signed list of of all subdomains.  There is a standard (NSEC3) which hashes this list, but an attacker can run an offline dictionary attack and try to guess all of the hashed names.
 
-CloudFlare has come up a [clever hack](https://blog.cloudflare.com/dnssec-done-right/) in which they return a response that says the name does exist, but they don't have the specific record type that was requested.  The result is a smaller response which also avoids offline dictionary attacks.  This requires live signing of DNS records, but it is also a feature that relatively few organizations need.
+CloudFlare has come up a [clever hack](https://blog.cloudflare.com/dnssec-done-right/) in which they return a response that says the name does exist, but they don't have the specific record type that was requested.  The result is a smaller response which also avoids dictionary attacks.  This requires live signing of DNS records, but it is also a feature that relatively few organizations need.
 
-So, if you really want to prevent enumeration of subdomains accessible on the *public* internet, it's possible using DNSSEC. However, preventing zone enumeration is entirely dependent upon how easy it is to guess your subdomains.  With or without DNSSEC, trying to "hide" login.example.com is a waste of time.  And if Bank of America want's to prevent access to a domain, they should rely on a VPN, not security through obscurity.  
-
-TODO: Ask Mark if banks would actually use this feature.
+So, if you want to prevent *trivial* enumeration of domains accessible on the *public* internet, it's possible using DNSSEC. However, with or without DNSSEC, preventing zone enumeration is entirely dependent upon how easy it is to guess your subdomains and it's a waste of time to try and "hide" login.example.com.  If Bank of America want's to prevent access to a subdomain, they should rely on a VPN, not security through obscurity.  
 
 DNSSEC is Architecturally Unsound
 ---------------------------------
