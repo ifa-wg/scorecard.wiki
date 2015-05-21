@@ -105,7 +105,7 @@ The Best Alternative is to Do Nothing
 -------------------------------------
 > ... “Do nothing” is also a viable option; it’s what we’ve been doing for 20+ years. The burden of proof should be on anyone suggesting we change a core Internet protocol.
 
-**A "do nothing" stance is reprehensible: it is a vote to allow governments to perpetuate a range of attacks aimed at damaging civil society.**
+**A "do nothing" stance is reprehensible: it is a vote to allow governments to perpetuate a range of attacks against civil society.**
 
 Doing *nothing* is not an option: an insecure domain name system threatens the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
 
