@@ -22,11 +22,9 @@ DNSSEC is a Government-Controlled PKI
 2. Publish a [CNAME or TXT zone record to verify domain ownership][dcv].
 3. Switch the nameservers back.
 
-If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government (like `.bit` and `.p2p`) *you still need a standard for cryptographically signing DNS records*.
+If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government – such as `.bit` or `.p2p` – *you still need a standard for cryptographically signing DNS records*.
 
-And compared to the traditional CA system, DANE/TLSA is *more* secure!  With DANE, you only have to trust ICANN, the country you TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
-
-Even domains that don't involve third party trust (such as `.bit` and `.p2p`) need DNSSEC and DANE/TLSA to interface with browsers and similar applications.
+Furthermore, **DANE/TLSA is more secure than the traditional Certificate Authority system!**  With DANE, you only have to trust ICANN, the country you TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
 
 [dcv]: https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv&csrMD5=676710B77CC74AB8639E45B501A893B5&csrSHA1=B8C9AD5468AFE4496330B3A7B1B1DDD8391CD081
 
