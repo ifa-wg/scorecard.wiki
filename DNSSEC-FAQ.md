@@ -10,7 +10,7 @@ DNSSEC is Unnecessary
 
 If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the Internet's ability to securely communicate information.
 
-See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC and DANE/TLSA relate to proposals for key pinning, triangulation (i.e. Convergence), and lookup privacy (i.e. DNSCurve).
+See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security related enhancements.
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
