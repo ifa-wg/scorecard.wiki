@@ -44,9 +44,7 @@ DNSSEC is Hard
 
 **Over 2/3 of TLDs are signed and DNS service providers are getting into the act.**
 
-While we are sympathetic to technical challenges, the right response is to improve the standard.  DNSSEC is on it's third revision and is seeing real world deployments.
-
-Security requires added complexity and any engineer worth their salt understands the folly of clean-slate solutions.  Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can make it easier and more foolproof to deploy, *and we will*.
+While we are sympathetic to technical challenges, any engineer worth their salt understands the folly of clean-slate solutions. Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can make it easier and more foolproof to deploy, *and we will*.  DNSSEC is on it's third revision and is seeing real world deployment.
 
 DNSSEC Doesn't Protect Against MITM Attacks
 -------------------------------------------
