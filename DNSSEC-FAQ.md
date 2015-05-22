@@ -69,9 +69,9 @@ Even as it stands today, validation usually won't require any additional round-t
 DNSSEC Bloats Record Sizes
 --------------------------
 
-**Using ECC, you can get records down to 512 Bytes**
+**Using ECC, you can get records down to 512 bytes.**
 
-CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
+CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  They also have a special hack for NXDOMAINs that reduces their size as well.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
 
 DNSSEC Leaks Information
 ------------------------
