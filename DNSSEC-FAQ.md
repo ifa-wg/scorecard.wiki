@@ -56,20 +56,20 @@ DNSSEC Doesn't Protect Against MITM Attacks
 
 While it was originally envisioned that DNSSEC validation would not occur locally, this was based on an antiquated deployment model.  The trust model shouldn't require the ISP to maintain a secure DNS server, clients should validate responses locally.  Doing so will defend against cache poisoning and MITM attacks.
 
-DNSSEC (or maybe just DANE/TLSA?) is Slow
----------------
-WARNING: I wrote this based on random conjecture about the protocol, I need to actually research it/validate it with someone who understands it.
-
+DANE is Slow
+------------
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-**Usually X additional round-trip(s), 0 when cached.**
+**This can be fixed with a trivial extension.**
 
-In most cases, validation shouldn't require any additional round-trips because most responses are cached. A properly designed DNS server should bundle information gleaned from additional round trips into a single response, without additional round-trips to the client.  For DANE, unless the TLSA record is stored in another zone, there is a limit to one additional round-trip.
+A client can bundle a request for the hostname and DANE in the same request.  The server could also staple the certificate, as outlined by Langley in [another post](https://www.imperialviolet.org/2012/10/20/dane-stapled-certificates.html).
 
-TODO:
-* DNSSEC shouldn't require additional round-trips, just DANE/TLSA ... right?
-* Those should be occurring over backbone connections ... right?
-* It's rare to store TLSA record in another zone ... right?
+Even as it stands today, validation usually won't require any additional round-trips because most responses are cached.  And unless the TLSA record is stored in another zone, there is a limit to one additional round-trip.
+
+DNSSEC Bloats Record Sizes
+--------------------------
+
+**Using ECC, you can get records down to 512 Bytes**
 
 CloudFlare has [pushed signing to their edge servers](https://blog.cloudflare.com/dnssec-done-right/) and (using ECC) they have been able to reduce their average response size down to 512 bytes, small enough to fit into a single packet.  Cloudflare is a bit of a special case, but sites that need ultra-low latency responses (Google, Facebook, etc) are generally special cases that can afford the additional engineering effort.
 
