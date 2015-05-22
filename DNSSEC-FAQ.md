@@ -83,7 +83,7 @@ DNSSEC makes zone enumeration easier because when someone requests a non-existen
 
 CloudFlare has come up a [clever hack](https://blog.cloudflare.com/dnssec-done-right/) in which they return a response that says the name does exist, but they don't have the specific record type that was requested.  The result is a smaller response which also avoids dictionary attacks.  This requires live signing of DNS records, but it is also a feature that relatively few organizations need.
 
-So, if you want to prevent *trivial* enumeration of subdomains accessible on the *public* internet, it's possible when using DNSSEC. However, it is a waste of time to try and "hide" login.example.com.  These techniques are, **at best** a convenient method for reducing the volume of misbehaving web crawlers and passive attacks.  If Bank of America wants to limit access to a subdomain, they should rely on a VPN, not security through obscurity.  
+So, if you want to prevent *trivial* enumeration of subdomains accessible on the *public* internet, it's possible when using DNSSEC. However, it is a waste of time to try and "hide" login.example.com.  These techniques are **at best** a convenient method for reducing the volume of misbehaving web crawlers and passive attacks.  If Bank of America wants to limit access to a subdomain, they should rely on a VPN, not security through obscurity.  
 
 DNSSEC is Architecturally Unsound
 ---------------------------------
