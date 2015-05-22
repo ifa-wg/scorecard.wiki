@@ -10,7 +10,7 @@ DNSSEC is Unnecessary
 
 If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the security of the Internet.
 
-Furthermore, DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a certificate authority (ala LetsEncrypt).
+Furthermore, DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a non-profit certificate authority (ala Let's Encrypt).  All-in-one hosting providers could also enable for the customers HTTPS without having to rely on a certificate authority.  
 
 See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security related enhancements.
 
