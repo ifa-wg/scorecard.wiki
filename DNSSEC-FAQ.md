@@ -36,7 +36,7 @@ DNSSEC is Cryptographically Weak
 
 1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  The current threat model asserts that it takes a year to factor a 1Kb key and the plan is to migrate to ECC as soon as possible.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in a year would cost tens of millions of dollars, far more than hacking into a CA or a website's server.
 
-CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  DNSSEC could use some improvements in terms of algorithmic agility, but it's by no means a show stopper.
+CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single major validating resolver that didn't support ECC-based signatures.  DNSSEC could use some improvements in terms of algorithmic agility (like support of Ed25519 or the Koblitz curves) but it's by no means a show stopper.
 
 DNSSEC is Hard
 --------------
@@ -77,15 +77,15 @@ DNSSEC Leaks Information
 ------------------------
 > For everyone who accepts the default, every hostname in their DNS zones are public information. This works for the kind of person who works on standardizing DNS extensions, because their hostnames are things like “dec-multia-in-my-basement.greybeard.com”. It does not work so well for Bank of America.
 
-**Zone enumeration is a solved problem even for DNSSEC.**
+**There are methods for preventing zone enumeration even when using DNSSEC.**
 
-Zone enumeration basically means obtaining a list all of the subdomains for a domain name.  It is possible to hide subdomains and only return a record when a specific subdomain is requested.  If an attacker or a spammer wanted to visit every subdomain, they would have to correctly guess each one.  You can theoretically rate-limit these guesses, but preventing zone enumeration is at best a convenient method for reducing the volume of misbehaving web crawlers and passive attacks.
+Zone enumeration basically means obtaining a list all of the subdomains for a domain.  It is possible to prevent publishing all of your subdomains by only returning a record when a specific subdomain is requested.  If an attacker or a spammer wanted to visit every subdomain, they would have to correctly guess each one.  You can theoretically rate-limit these guesses, but (with or without DNSSEC) preventing zone enumeration is dependent upon how easy it is to guess your subdomains.  
 
-DNSSEC makes zone enumeration easier because when someone requests a non-existent domain, the DNS server must **prove** that the domain does not exist.  Normally it does this by providing the client with a signed list of of all subdomains.  There is a standard (NSEC3) which hashes this list, but an attacker can run an offline dictionary attack and try to guess all of the hashed names.
+DNSSEC makes zone enumeration easier because when someone requests a non-existent domain, the DNS server must **prove** that the domain does not exist.  Normally this is done by providing the client with a signed list of of all subdomains.  There is a standard (NSEC3) which hashes this list, but an attacker can run an offline dictionary attack and try to guess all of the hashed names.
 
 CloudFlare has come up a [clever hack](https://blog.cloudflare.com/dnssec-done-right/) in which they return a response that says the name does exist, but they don't have the specific record type that was requested.  The result is a smaller response which also avoids dictionary attacks.  This requires live signing of DNS records, but it is also a feature that relatively few organizations need.
 
-So, if you want to prevent *trivial* enumeration of domains accessible on the *public* internet, it's possible using DNSSEC. However, with or without DNSSEC, preventing zone enumeration is entirely dependent upon how easy it is to guess your subdomains and it's a waste of time to try and "hide" login.example.com.  If Bank of America want's to prevent access to a subdomain, they should rely on a VPN, not security through obscurity.  
+So, if you want to prevent *trivial* enumeration of subdomains accessible on the *public* internet, it's possible when using DNSSEC. However, it is a waste of time to try and "hide" login.example.com.  These techniques are, **at best** a convenient method for reducing the volume of misbehaving web crawlers and passive attacks.  If Bank of America wants to limit access to a subdomain, they should rely on a VPN, not security through obscurity.  
 
 DNSSEC is Architecturally Unsound
 ---------------------------------
