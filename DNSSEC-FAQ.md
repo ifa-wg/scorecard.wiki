@@ -6,13 +6,13 @@ DNSSEC is Unnecessary
 ---------------------
 > All secure crypto on the Internet assumes that the DNS lookup from names to IP addresses are insecure. Securing those DNS lookups therefore enables no meaningful security. 
 
-**DNS without DNSSEC is just as bad as telnet, FTP, and HTTP.**
+**The inability to provide verifiable DNS information undermines the security of the Internet.**
 
-If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the security of the Internet.  A cryptographically verified DNS would enable a clear chain-of-custody for a wide variety of currently isolated cryptographic systems.
+If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  In reality, most online systems rely on the improbability of a MITM attack and obtaining cryptographic information (such as the hash of a program or the public keys for a virtual machine) is usually sourced from services that rely on DNS.  A cryptographically verified DNS would enable a clear chain-of-custody for a wide variety of currently isolated cryptographic systems.
 
-For example, DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a non-profit certificate authority (ala Let's Encrypt).  Service providers could also enable HTTPS for the customers programmatically and without having to pay a certificate authority.  Hosting providers could sign the SSH keys for new virtual machines.  
+DNS without DNSSEC is worse than insecure protocols such as telnet or FTP because it actually inhibits the rollout of encryption in other protocols, such as HTTPS.  DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a non-profit certificate authority (ala Let's Encrypt).  Service providers would also have a universal method for enabling HTTPS programmatically that wouldn't involve paying a certificate authority.
 
-See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security related enhancements.
+See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other proposed security enhancements.
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
