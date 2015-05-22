@@ -16,7 +16,7 @@ DNSSEC is a Government-Controlled PKI
 -------------------------------------
 > Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
 
-**Gaddafi could have gotten a CA certificate for Bit.ly without DNSSEC.**
+**Gaddafi could have gotten a valid TLS certificate for Bit.ly without DNSSEC.**
 
 1. Switch the nameservers to `ns.gaddafi.ly`.
 2. Publish a [CNAME or TXT zone record to verify domain ownership][dcv].
@@ -24,7 +24,7 @@ DNSSEC is a Government-Controlled PKI
 
 If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government – such as `.bit` or `.p2p` – *you still need a standard for cryptographically signing DNS records*.
 
-Furthermore, **DANE/TLSA is more secure than the traditional Certificate Authority system!**  With DANE, you only have to trust ICANN, the country you TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
+Furthermore, **DANE/TLSA is more secure than the traditional Certificate Authority system!**  With DANE, you only have to trust ICANN, the country your TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
 
 [dcv]: https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv&csrMD5=676710B77CC74AB8639E45B501A893B5&csrSHA1=B8C9AD5468AFE4496330B3A7B1B1DDD8391CD081
 
