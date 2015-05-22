@@ -8,9 +8,9 @@ DNSSEC is Unnecessary
 
 **DNS without DNSSEC is just as bad as telnet, FTP, and HTTP.**
 
-If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the security of the Internet.
+If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the security of the Internet.  A cryptographically verified DNS would enable a clear chain-of-custody for a wide variety of currently isolated cryptographic systems.
 
-Furthermore, DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a non-profit certificate authority (ala Let's Encrypt).  All-in-one hosting providers could also enable for the customers HTTPS without having to rely on a certificate authority.  
+For example, DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a non-profit certificate authority (ala Let's Encrypt).  Service providers could also enable HTTPS for the customers programmatically and without having to pay a certificate authority.  Hosting providers could sign the SSH keys for new virtual machines.  
 
 See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security related enhancements.
 
