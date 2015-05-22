@@ -10,6 +10,8 @@ DNSSEC is Unnecessary
 
 If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  The inability to provide verifiable DNS information undermines the security of the Internet.
 
+Furthermore, DANE/TLSA would would also finally make HTTPS *free* without costing hundreds of thousands of dollars to run a certificate authority (ala LetsEncrypt).
+
 See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security related enhancements.
 
 DNSSEC is a Government-Controlled PKI
@@ -111,8 +113,6 @@ Doing *nothing* is not an option: an insecure domain name system threatens the s
 
 DNSSEC provides DNS authentication and is usable *right now*.   We like DNSCurve's privacy enhancements, but it's not a replacement for DNSSEC.
 
-TODO: What are these proposals and what are the chances of them being adopted? 
-
 > A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
 
-We cannot attain perfect security, but we can make attacks very expensive.  DNSSEC makes many of attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals*, we can make it infeasible for the NSA or anyone else to perform arbitrary MITM attacks.  
+We cannot attain perfect security, but we can make attacks very expensive.  DNSSEC makes many of attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals*, we can make it infeasible for the NSA or anyone else to perform arbitrary MITM attacks.
