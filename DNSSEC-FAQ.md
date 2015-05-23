@@ -62,7 +62,7 @@ DANE is Slow
 ------------
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-*Usually 0-1 additional round trips.*
+**Usually 0-1 additional round trips.**
 
 We could bundle the request for the hostname and DANE in the same request.  Even as it stands today, validation usually won't require any additional round-trips because most responses are cached.  And unless the TLSA record is stored in another zone, there is a limit to one additional round-trip.  And those additional round trips should be occurring over backbone connections.
 
