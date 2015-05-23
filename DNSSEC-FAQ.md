@@ -64,7 +64,7 @@ DANE is Slow
 
 **Usually 0-1 additional round trips.**
 
-We could bundle the request for the hostname and DANE in the same request.  Even as it stands today, validation usually won't require any additional round-trips because most responses are cached.  And unless the TLSA record is stored in another zone, there is a limit to one additional round-trip.  And those additional round trips should be occurring over backbone connections.
+We could bundle the request for the hostname and DANE in the same request.  Even as it stands today, validation usually won't require any additional round-trips because most responses are cached.  And unless the TLSA record is stored in another zone, there is a limit to one additional round-trip which should occur over a backbone connection.
 
 DNSSEC Bloats Record Sizes
 --------------------------
