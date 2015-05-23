@@ -12,7 +12,7 @@ If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Bloc
 
 DNS without DNSSEC is worse than when we used insecure protocols such as telnet or FTP because it actually inhibits the rollout of encryption in other protocols, such as HTTPS.  DANE/TLSA would finally make HTTPS *free* without costing hundreds of thousands of dollars to run a non-profit certificate authority (ala Let's Encrypt).  Service providers would also have a universal method for enabling HTTPS programmatically that wouldn't involve paying a certificate authority.
 
-See [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) and [DNSSEC is a Government-Controlled PKI](#dnssec-is-a-government-controlled-pki) for discussion on how DNSSEC relates to other security systems.
+See [DNSSEC is a Government-Controlled PKI](#dnssec-is-a-government-controlled-pki) and [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security systems.
 
 DNSSEC is a Government-Controlled PKI
 -------------------------------------
