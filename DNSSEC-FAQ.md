@@ -62,9 +62,9 @@ DANE is Slow
 ------------
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
 
-**Usually 0-1 additional round trips.**
+**DANE will incur minimal if any additional latency in most cases.**
 
-We could bundle the request for the hostname and DANE in the same request.  Even as it stands today, validation usually won't require any additional round-trips because most responses are cached.  And unless the TLSA record is stored in another zone, there is a limit to one additional round-trip which should occur over a backbone connection.
+The DNS packet format allows submission of multiple requests in the same packet, but it's not as widely supported as we would like.  But even as it stands today, local validation usually won't incur any additional latency.  For one, the vast majority of requests are cached.  But even if it is not cached, a DNS resolver can dispatch both query packets simultaneously, so the only time this "additional round-trip" would incur additional latency is if one of those two requests failed.  And unless the TLSA record is stored in another zone, there is a limit to one "additional round-trip".
 
 DNSSEC Bloats Record Sizes
 --------------------------
