@@ -46,7 +46,7 @@ DNSSEC is Hard
 
 **Over 2/3 of TLDs are signed and major DNS service providers are getting into the act.**
 
-While we are sympathetic to technical challenges, any engineer worth their salt understands the folly of clean-slate solutions. DNSSEC has gone through three revisions and the outcome is pretty much the best possible outcome *given the specific requirements that were imposed by DNS and the process*.
+While we are sympathetic to technical challenges, any engineer worth their salt understands the folly of clean-slate solutions. DNSSEC has gone through three revisions and the outcome is pretty much the best possible standard *given the specific requirements that were imposed by DNS and the process*.
 
 Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can improve tooling to make it easier and more foolproof to deploy, *and we will*.
 
