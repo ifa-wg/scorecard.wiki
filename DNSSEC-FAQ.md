@@ -44,9 +44,11 @@ DNSSEC is Hard
 --------------
 > DNSSEC is harder to deploy than TLS. TLS is hard to deploy (look how many guides sysadmins and devops teams write to relate their experience doing it). It’s not hard to find out what a competent devops person makes. Do the math.
 
-**Over 2/3 of TLDs are signed and DNS service providers are getting into the act.**
+**Over 2/3 of TLDs are signed and major DNS service providers are getting into the act.**
 
-While we are sympathetic to technical challenges, any engineer worth their salt understands the folly of clean-slate solutions. Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can make it easier and more foolproof to deploy, *and we will*.  DNSSEC is on it's third revision and is seeing real world deployment.
+While we are sympathetic to technical challenges, any engineer worth their salt understands the folly of clean-slate solutions. DNSSEC has gone through three revisions and the outcome is pretty much the best possible outcome *given the specific requirements that were imposed by DNS and the process*.
+
+Building on what we have is an order-of-magnitude cheaper than pushing for a new solution.  We can improve tooling to make it easier and more foolproof to deploy, *and we will*.
 
 DNSSEC Doesn't Protect Against MITM Attacks
 -------------------------------------------
@@ -105,13 +107,13 @@ The Best Alternative is to Do Nothing
 -------------------------------------
 > ... “Do nothing” is also a viable option; it’s what we’ve been doing for 20+ years. The burden of proof should be on anyone suggesting we change a core Internet protocol.
 
-**A "do nothing" stance is reprehensible: it is a vote to allow governments to perpetuate a range of attacks against civil society.**
+**A "do nothing" stance is reprehensible: it enables range of attacks that threaten our civil liberties.**
 
-Doing *nothing* is not an option: an insecure domain name system threatens the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
+Doing *nothing* is not an option: an insecure domain name system threatens the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.  Yes, the NSA will still be able to subvert security at great cost, but it will put an end to arbitrary MITM attacks on local networks and by Tor exit nodes.  It also provides an interface for `.bit` and other trust anchors that aren't subservient to governments.
 
 > The Internet loses nothing if it declares a TKO on DNSSEC and starts fresh. There are better DNS security proposals circulating already. They tend to start at the browser and work their way back to the roots. Support those proposals, and keep DNSSEC code off your servers.
 
-DNSSEC provides DNS authentication and is usable *right now*.   We like DNSCurve's privacy enhancements, but it's not a replacement for DNSSEC.
+There are no other serious proposals to replace DNSSEC.  We like DNSCurve's privacy enhancements, but it's not a replacement for DNSSEC.  DNSSEC provides DNS authentication and is usable *right now*. 
 
 > A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
 
