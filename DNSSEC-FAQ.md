@@ -26,7 +26,7 @@ DNSSEC is a Government-Controlled PKI
 
 If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.  This argument also ignores the fact that traditional TLDs are a government controlled naming system: Gaddafi could have simply taken control of the website directly.  But even if you choose a naming system that isn't controlled by a government – such as `.bit` or `.p2p` – *you still need a standard for cryptographically signing DNS records*.
 
-Furthermore, **DANE/TLSA is more secure than the traditional Certificate Authority system!**  With DANE, you only have to trust ICANN, the country your TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
+**DANE/TLSA is more secure than the traditional Certificate Authority system!**  With DANE, you only have to trust ICANN, the country your TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
 
 [dcv]: https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv&csrMD5=676710B77CC74AB8639E45B501A893B5&csrSHA1=B8C9AD5468AFE4496330B3A7B1B1DDD8391CD081
 
@@ -93,9 +93,9 @@ DNSSEC is Architecturally Unsound
 >
 >There’s a simple reason for this: security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet. We all know what to expect: a frankensystem that decisively solves no problems while imposing painful tradeoffs and concessions on everyone. How could US government IT not love it?
 
-**DNSSEC is a DNS authentication standard that does one thing: it enables TLDs and domain owners to cryptographically sign their records and for applications to validate their correctness.** 
+**DNSSEC does one thing: it enables TLDs and domain owners to cryptographically sign their records and for applications to validate their correctness.** 
 
-Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives) and lookup encryption (ala DNSCurve) are all useful and DNSSEC is complementary to these efforts.  What none of these other standards offer is a method for TLDs to securely delegate control of a zone. As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
+The notion that DNSSEC is a bad standard because it doesn't allow application-level security decisions is nutty.  DNSSEC should have been called DNSAuth because is a DNS authentication standard.  Certificate pinning, triangulation/WoT systems (like Convergence or Perspectives) and lookup encryption (ala DNSCurve) are all useful and DNSSEC is complementary to these efforts.  What none of these other standards offer is a method for TLDs to securely delegate control of a zone. As Kaminsky [states in his rebuttal of DBJ's talk on CurveCP](http://dankaminsky.com/2011/01/05/djb-ccc/),
 
 > ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries.
 
@@ -115,4 +115,4 @@ There are no other serious proposals to replace DNSSEC.  We like DNSCurve's priv
 
 > A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
 
-We cannot attain perfect security, but we can make attacks very expensive.  DNSSEC makes many of attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals*, we can make it infeasible for the NSA or anyone else to perform arbitrary MITM attacks.
+We cannot attain perfect security, but we can make attacks very expensive.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals*, we can make it infeasible for the NSA or anyone else to perform arbitrary MITM attacks.
