@@ -14,7 +14,7 @@ DNS without DNSSEC is worse than when we used insecure protocols such as telnet 
 
 See [DNSSEC is a Government-Controlled PKI](#dnssec-is-a-government-controlled-pki) and [DNSSEC is Architecturally Unsound](#dnssec-is-architecturally-unsound) for discussion on how DNSSEC relates to other security systems.
 
-DNSSEC is a Government-Controlled PKI
+DNSSEC is a Government Controlled PKI
 -------------------------------------
 > Had DNSSEC been deployed 5 years ago, Muammar Gaddafi would have controlled BIT.LY’s TLS keys.
 
