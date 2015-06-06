@@ -121,9 +121,9 @@ In reality, most online systems rely on the improbability of a MITM attack and c
 
 > The burden of proof should be on anyone suggesting we change a core Internet protocol.
 
-Well, this is pretty easy: Tor.  If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  While a triangulation systems like Convergence would protect against such attacks, Marlinspike himself abandoned Convergence after a year and has since switched to advocating for key pinning.  However, key pinning is implemented as a cookie and the Tor Browser Bundle clears this information when creating a new session, meaning that Tor exit nodes can still perform a MITM attack against the initial login.
+If MITM attacks enabled by insecure DNS wasn't a problem, then Facebook and Blockchain.info wouldn't have .onion URLs.  While a triangulation systems like Convergence would protect against such attacks, Marlinspike himself abandoned Convergence after a year and has since switched to advocating for key pinning.  However, key pinning is implemented as a cookie and the Tor Browser Bundle clears this information when creating a new session, meaning that Tor exit nodes can still perform a MITM attack against the initial login.  A local validating resolver would prevent Tor exit nodes from performing MITM attacks.
 
-As covered in the [Government-Controlled PKI](#DNSSEC-is-a-Government-Controlled-PKI) section, DANE is more secure than the existing CA system and it will put an end to arbitrary MITM attacks on local networks and by Tor exit nodes.  DANE is also the only viable route towards universal HTTPS encryption.  DANE and TLSA makes it cheap and easy for large service providers to roll out encryption for their clients programmatically.  The Let's Encrypt CA will cost hundreds of thousands of dollars to operate and will require site operators to manually manage their certificates. TLSA reuses existing infrastructure and gives service providers like Dreamhost and CloudFlare a programmatic way to declare TLS information that doesn't require paying a certificate authority.
+DANE is also the only viable route towards universal HTTPS encryption.  The Let's Encrypt CA will cost hundreds of thousands of dollars to operate and will require site operators to manually manage their certificates. DANE and TLSA reuses existing infrastructure, making it cheap and easy for large service providers like Dreamhost and CloudFlare to roll out encryption for their clients programmatically.  And, as covered in the [Government-Controlled PKI](#DNSSEC-is-a-Government-Controlled-PKI) section, DANE is more secure than the existing CA system.
 
 The Best Alternative is to Do Nothing
 -------------------------------------
@@ -131,7 +131,7 @@ The Best Alternative is to Do Nothing
 
 **A "do nothing" stance is reprehensible: it enables range of attacks against our civil liberties.**
 
-Doing *nothing* is not an option: an insecure domain name system threatens the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
+Doing *nothing* is not an option: an insecure domain name system undermines the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
 
 > The Internet loses nothing if it declares a TKO on DNSSEC and starts fresh. There are better DNS security proposals circulating already. They tend to start at the browser and work their way back to the roots. Support those proposals, and keep DNSSEC code off your servers.
 
@@ -139,4 +139,4 @@ There are no other serious proposals to replace DNSSEC.  We like DNSCurve's priv
 
 > A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
 
-Information security is about increasing the cost of an attack.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals*, we can eliminate opportunistic MITM attacks and enable others to defend themselves from targeted attacks perpetrated by the NSA and other governmental actors.
+Information security is about increasing the cost of an attack.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation (i.e. Convergence), and encrypting lookups (i.e. DNSCurve) all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals* we can eliminate opportunistic MITM attacks against the lay public and enable others to defend themselves from targeted attacks perpetrated by even the most well-resourced of adversaries.
