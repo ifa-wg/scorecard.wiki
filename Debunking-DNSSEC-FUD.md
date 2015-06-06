@@ -16,7 +16,7 @@ Gaddafi could have gotten a valid TLS certificate for Bit.ly without DNSSEC:
 
 If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.
 
-This arguemnt ignores [Zooko's Triangle](https://en.wikipedia.org/wiki/Zooko%27s_triangle): **traditional TLDs are a government controlled naming system.**  Any website using a traditional TLD can be taken over by the government that controls the TLD, which is **much** worse than just getting a valid certificate!  The only way to escape governmental control is to use overlay networks, like Tor, and non-traditional TLDs, such as `.bit` and `.p2p`.  But even if you choose a system that isn't controlled by a government, you still need DNSSEC to securely delegate to a nameserver.
+This argument ignores [Zooko's Triangle](https://en.wikipedia.org/wiki/Zooko%27s_triangle): **traditional TLDs are a government controlled naming system.**  Any website using a traditional TLD can be taken over by the government that controls the TLD, which is **much** worse than just getting a valid certificate!  The only way to escape governmental control is to use overlay networks, like Tor, and non-traditional TLDs, such as `.bit` and `.p2p`.  But even if you choose a system that isn't controlled by a government, you still need DNSSEC to securely delegate to a nameserver.
 
 [dcv]: https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv&csrMD5=676710B77CC74AB8639E45B501A893B5&csrSHA1=B8C9AD5468AFE4496330B3A7B1B1DDD8391CD081
 
@@ -32,7 +32,7 @@ DNSSEC vs Key Pinning, Triangulation, & DNSCurve
 
 DNSSEC should have been called DNSSIG because it only signs DNS records.  This does not mean that it is mutually exclusive to other techniques for ensuring that such records are valid or encrypting lookups.  Since all of these proposals could be applied to DNS, none of them are valid arguments **against** DNSSEC.
 
-[Key pinning](http://tack.io/) simply means that a client saves credential information after their first connection, SSH relies on this.  Marlinspike's [Convergence](convergence.io) uses triangulation to enable a client to check with other peers to ensure that the same cryptographic information is being presented to everyone, this is a form of WoT and is as old as public key cryptography itself.  [DNSCurve](https://en.wikipedia.org/wiki/DNSCurve) primarily provides lookup privacy by encrypting lookups between the client and a DNS resolver.
+[Key pinning](https://tack.io/) simply means that a client saves credential information after their first connection, SSH relies on this.  Marlinspike's [Convergence](https://convergence.io) uses triangulation to enable a client to check with other peers to ensure that the same cryptographic information is being presented to everyone, this is a form of WoT and is as old as public key cryptography itself.  [DNSCurve](https://en.wikipedia.org/wiki/DNSCurve) primarily provides lookup privacy by encrypting lookups between the client and a DNS resolver.
 
 These proposals came to be seen as "alternatives" because their creators happened criticized the use of government controlled TLDs as a trust anchor when they introduced their proposals.  However, signing DNS records using DNSSEC has **no** impact on any of these proposals.  What none of these "alternatives" provide is a coherent method for the owners of a TLD and domain to validate their records.  Even `.bit` and `.p2p`, which are beyond governmental control, require this capability.  As Kaminsky [states in his rebuttal of DJB's talk on CurveCP and DNSCurve](http://dankaminsky.com/2011/01/05/djb-ccc/),
 
@@ -44,7 +44,7 @@ DNS Based Authentication is Architecturally Unsound
 
 **Securing a lower level of the networking stack makes everything more secure.** 
 
-By improving the security of DNS, we improve the security of everything that relies on it.  Even complementary proposals such as [key pinning and triangulation](DNSSEC/DANE vs Key Pinning, Triangulation, &-DNSCurve) would greatly benefit from enforcing security decisions at a lower level.
+By improving the security of DNS, we improve the security of everything that relies on it.  Even complementary proposals such as [key pinning and triangulation](#dnssec-vs-key-pinning-triangulation--dnscurve) would greatly benefit from enforcing security decisions at a lower level.
 
 Take, for example, a service providers that offers a REST API who wants to ensure their clients only trust specific public keys.  Since HTTPS key pinning is implemented at the application level, they would have to build a custom library for every language **and** reimplement basic functionality for languages that do not support key pinning natively.
 
@@ -54,7 +54,7 @@ Even if we take a look at the problem from the client side, DNSSEC provides a un
 
 You don't have to trust DNSSEC's default trust parameters if you don't want to and validation logic was explicitly [left to the client system](https://www.ietf.org/rfc/rfc4033.txt), "authenticating both DNS keys and data is a matter of local policy, which may extend or even override the protocol extensions defined in this document set."
 
-DNSSEC will allow owners of a TLD and the domain name to publish verifiable DNS records and trusting those keys is a simple and sane default.  However, as covered in the [DNSSEC/DANE vs Key Pinning, Triangulation, & DNSCurve](DNSSEC/DANE vs Key Pinning, Triangulation, &-DNSCurve), additional protections are not only complementary to DNSSEC, DNSSEC makes implementing those protections easier and more effective.
+DNSSEC will allow owners of a TLD and the domain name to publish verifiable DNS records and trusting those keys is a simple and sane default.  However, as covered in the [DNSSEC/DANE vs Key Pinning, Triangulation, & DNSCurve](#dnssec-vs-key-pinning-triangulation--dnscurve), additional protections are not only complementary to DNSSEC, DNSSEC makes implementing those protections easier and more effective.
 
 DNSSEC is Cryptographically Weak
 --------------------------------
