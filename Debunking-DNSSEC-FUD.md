@@ -30,7 +30,7 @@ DNSSEC vs Key Pinning, Triangulation, & DNSCurve
 -----------------------------------------------------
 **These are complementary proposals.**
 
-DNSSEC should have been called DNSSIG because it only signs DNS records.  This does not mean that it is mutually exclusive to other techniques for ensuring that such records are valid or encrypting lookups.  Since all of these proposals could be applied to DNS, none of them are valid arguments **against** DNSSEC.
+DNSSEC should have been called DNSSIG because it only signs DNS records.  All of these proposals can interoperate with DNSSEC signed records and thus none of them are valid arguments **against** DNSSEC.
 
 [Key pinning](https://tack.io/) simply means that a client saves credential information after their first connection, SSH relies on this.  Marlinspike's [Convergence](https://convergence.io) uses triangulation to enable a client to check with other peers to ensure that the same cryptographic information is being presented to everyone, this is a form of WoT and is as old as public key cryptography itself.  [DNSCurve](https://en.wikipedia.org/wiki/DNSCurve) primarily provides lookup privacy by encrypting lookups between the client and a DNS resolver.
 
@@ -46,25 +46,25 @@ DNS Based Authentication is Architecturally Unsound
 
 By improving the security of DNS, we improve the security of everything that relies on it.  Even complementary proposals such as [key pinning and triangulation](#dnssec-vs-key-pinning-triangulation--dnscurve) would greatly benefit from enforcing security decisions at a lower level.
 
-Take, for example, a service providers that offers a REST API who wants to ensure their clients only trust specific public keys.  Since HTTPS key pinning is implemented at the application level, they would have to build a custom library for every language **and** reimplement basic functionality for languages that do not support key pinning natively.
+Take, for example, a service providers that offers a REST API and wants to ensure their clients only trust specific public keys.  They would have to build a custom library for every language **and** reimplement basic functionality for languages that do not support specifying TLS keys natively.
 
-Even if we take a look at the problem from the client side, DNSSEC provides a universal interface for communicating cryptographic information to applications.  Integrating Namecoin's `.bit` requires reimplementing certificate checking for *every* application or resorting to hacks involving SOCKS proxies and replacing certificates on-the-fly.
+Even if we take a look at the problem from the client side, DNSSEC provides a universal interface for communicating cryptographic information to applications.  Without DNSSEC, integration with Namecoin's `.bit` requires reimplementing certificate checking for *every* application or resorting to hacks involving SOCKS proxies and replacing certificates on-the-fly.
 
->There’s a simple reason for this: security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet.
+>... security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet.
 
-You don't have to trust DNSSEC's default trust parameters if you don't want to and validation logic was explicitly [left to the client system](https://www.ietf.org/rfc/rfc4033.txt), "authenticating both DNS keys and data is a matter of local policy, which may extend or even override the protocol extensions defined in this document set."
+You don't have to trust DNSSEC's default trust parameters, the validation logic was explicitly [left to the client system](https://www.ietf.org/rfc/rfc4033.txt), "authenticating both DNS keys and data is a matter of local policy, which may extend or even override the protocol extensions defined in this document set."
 
-DNSSEC will allow owners of a TLD and the domain name to publish verifiable DNS records and trusting those keys is a simple and sane default.  However, as covered in the [DNSSEC/DANE vs Key Pinning, Triangulation, & DNSCurve](#dnssec-vs-key-pinning-triangulation--dnscurve), additional protections are not only complementary to DNSSEC, DNSSEC makes implementing those protections easier and more effective.
+DNSSEC will allow owners of a TLD and the domain name to publish verifiable DNS records and trusting those keys is a sane default.  However, as covered in the [DNSSEC vs Key Pinning, Triangulation, & DNSCurve](#dnssec-vs-key-pinning-triangulation--dnscurve), additional protections are not only complementary to DNSSEC, DNSSEC makes implementing those techniques easier and more effective.
 
 DNSSEC is Cryptographically Weak
 --------------------------------
 > The deployed system is littered with 1024-bit keys. ... A modern PKI would almost certainly be based on modern elliptic curve signature schemes, techniques for which have coalesced only in the last few years.
 
-**1Kb keys are temporary, industry is already migrating to 256-bit ECC.**
+**1Kb keys are temporary, industry is migrating to 256-bit ECC.**
 
-1024 bit keys were chosen to reduce response sizes and the .com, .net, and .org ZSKs are rotated every 3 months.  The current threat model asserts that it would take a nation-state a year to factor a 1Kb key and the plan is to migrate to ECC as soon as possible.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in under a year would cost tens of millions of dollars, far more than hacking into a CA or a website's server.
+1024 bit keys were chosen to reduce response sizes and the plan is to migrate to ECC as soon as possible.  CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single public validating resolver that didn't support ECC-based signatures.  DNSSEC could use some improvements in terms of algorithmic agility (like support of Ed25519) but it's by no means a show stopper.
 
-CloudFlare is [experimenting with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) and found a single public validating resolver that didn't support ECC-based signatures.  DNSSEC could use some improvements in terms of algorithmic agility (like support of Ed25519) but it's by no means a show stopper.
+The current threat model asserts that it would take a nation-state a year to factor a 1Kb key and the .com, .net, and .org ZSKs are rotated every 3 months.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in under a year would probably cost tens of millions of dollars ... far more than hacking into a website's server directly or compromising one of [600+](https://www.eff.org/observatory) Certificate Authorities (who can produce a valid certificate for ANY domain).
 
 DNSSEC is Hard
 --------------
