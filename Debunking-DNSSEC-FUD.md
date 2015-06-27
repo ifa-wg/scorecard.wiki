@@ -1,3 +1,5 @@
+Draft for a FAQ that debunks common DNSSEC myths.
+
 DNSSEC radically improve the security of the internet and systems that rely on it.  Whether you are browsing the web browser, downloading a file using CURL, or connecting to a server using C++, DNSSEC would protect against a range of MITM attacks.  Not only is DANE the only plausible path towards universal HTTPS, but DNSSEC can anchor other islands of cryptographic systems such as SSH and E-mail.
 
 Sadly, the popular notion of DNSSEC is that is somehow degrades the security of the internet.  But when followed to their logical conclusions, most [anti-DNSSEC arguments](http://sockpuppet.org/blog/2015/01/15/against-dnssec/) not only argue against improving the security of systems that governments already control, they hamper the security of solutions which are beyond governmental control, such as `.bit` and `.p2p`.  This post debunks myths and rebuts common arguments against DNSSEC.
