@@ -126,7 +126,7 @@ Doing *nothing* is not an option: an insecure domain name system undermines the 
 
 > A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
 
-Information security is about increasing the cost of an attack.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation, and encrypting lookups all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals* we can eliminate MITM attacks against the lay public and enable others to defend themselves from targeted attacks perpetrated by well-resourced of adversaries.
+Information security is about increasing the cost of an attack.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.  Other proposals such as key pinning, triangulation, and encrypting lookups all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals* we can eliminate MITM attacks against the lay public and enable others to defend themselves from targeted attacks perpetrated by well-resourced of adversaries.
 
 DNSSEC is Complex
 -----------------
@@ -154,7 +154,7 @@ DNSSEC Leaks Information
 
 **There are methods for preventing zone enumeration even when using DNSSEC.**
 
-Zone enumeration basically means obtaining a list all of the subdomains for a domain.  It is possible (with or without DNSSEC) to prevent publishing all of your subdomains by only returning a record when a specific subdomain is requested.  If an attacker or a spammer wanted to visit every subdomain, they would have to correctly guess each one.
+Zone enumeration basically means obtaining a list all of the subdomains for a domain.  It is possible to prevent publishing all of your subdomains by only returning a record when a specific subdomain is requested.  If an attacker or a spammer wanted to visit every subdomain, they would have to correctly guess each one.
 
 The *default* configuration for DNSSEC makes it easier to guess these domains because when someone requests a non-existent domain, the DNS server must **prove** that the domain does not exist.  The simplest way to do this is by giving the client an ordered list of subdomains that *do* exist.  So if an attacker asks if `b.example.com` exists, the DNSSEC server would say that `a.example.com` and `c.example.com` exist and there are no domains between them.
 
@@ -164,4 +164,4 @@ But a DNSSEC server can also tell a [white lie](https://blog.cloudflare.com/dnss
 
 **Bank of America shouldn't rely on security through obscurity for access control.**
 
-Techniques to prevent *trivial* zone enumeration (are **at best**) a convenient method for reducing the volume of misbehaving web crawlers and passive attacks.  The whole point of publishing a record to the **public** domain name system it to enable *anyone* to retrieve that record!  With or without DNSSEC, trying to "hide" `login.example.com` is a waste of time because it would be among the first domains an attacker guesses. Bank of America would be better off using a VPN.
+Techniques to prevent *trivial* zone enumeration are, **at best**, a convenient method for reducing the volume of misbehaving web crawlers and passive attackers.  The whole point of publishing a record to the **public** domain name system it to enable *anyone* to retrieve that record!  With or without DNSSEC, trying to "hide" `login.example.com` is a waste of time because it would be among the first domains an attacker guesses.  Any bank relying on these techniques for access control shouldn't be in business.
