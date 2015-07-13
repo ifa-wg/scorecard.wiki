@@ -102,7 +102,7 @@ Securing DNS will enhance the security of SSH, HTTPS, e-mail, and other protocol
 
 **MITM attacks a real problem and DNSSEC is vital even to systems beyond governmental control.**
 
-Moxie Marlinspike and other researchers have proven that MITM attacks which simply downgrade to HTTP have a 100% success rate.  MITM attacks by exit nodes on Tor are common enough that Facebook and Blockchain.info have setup .onion URLS.  A local DNSSEC validating resolvers would make most MITM attacks prohibitively expensive.
+Moxie Marlinspike and other researchers have proven that MITM attacks which simply downgrade to HTTP have a near 100% success rate.  MITM attacks by exit nodes on Tor are common enough that Facebook and Blockchain.info have setup .onion URLS.  A local DNSSEC validating resolvers would make most MITM attacks prohibitively expensive.
 
 In theory, key pinning and triangulation would protect against these attacks. However, HTTPS certificate pinning is implemented as a cookie (which the Tor Browser Bundle clears when it exits) and submitting certificates to an external server also represents a privacy leak.  And if a site using key pinning manages to lose their key, say through a failure of their cold storage system, their customers will be presented with a warning about the site being insecure for weeks or months.
 
