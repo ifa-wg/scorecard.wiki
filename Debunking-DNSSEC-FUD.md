@@ -1,8 +1,6 @@
-Draft for a FAQ/post that debunks common DNSSEC myths.
+DNSSEC drastically improves the security of the internet and systems that rely on it.  Securing domains with DNSSEC and deploying validating resolvers on the client side would eliminate most DNS spoofing attacks and certain MITM attacks.  However, DNSSEC would also allow DNS to serve as public key infrastructure for other protocols, such as [HTTPS](https://en.wikipedia.org/wiki/DNS-based_Authentication_of_Named_Entities) and [TCP](http://tcpcrypt.org/).  DNSSEC will not interfere with key pinning (e.g. [TACK](http://tack.io/draft.html)) and triangulation (e.g. [Convergence](http://convergence.io/), [Perspectives](http://perspectives-project.org/), WoT, etc.) schemes and such techniques can be applied to DNSSEC as well.
 
-DNSSEC drastically improves the security of the internet and systems that rely on it.  Simply deploying DNSSEC protects against DNS MITM and spoofing attacks.  However, DNSSEC would allow DNS to serve as public key infrastructure for other protocols, such as HTTPS and even TCPCrypt.  DNSSEC will not interfere with key pinning (e.g. [TACK](http://tack.io/draft.html)) and triangulation (e.g. [Convergence](http://convergence.io/), [Perspectives](http://perspectives-project.org/), WoT, etc.) schemes and such techniques can be applied to DNSSEC as well.
-
-Sadly, the popular notion of DNSSEC is that is somehow degrades the security of the internet.  But when followed to their logical conclusions, most [anti-DNSSEC arguments](http://sockpuppet.org/blog/2015/01/15/against-dnssec/) not only argue against improving the security of systems that governments already control, they hamper the security of top level domains that are beyond governmental control, such as `.bit`.  This post debunks popular common DNSSEC FUD.
+Sadly, the popular notion of DNSSEC is that is somehow degrades the security of the internet.  But when followed to their logical conclusions, [most arguments against DNSSEC](http://sockpuppet.org/blog/2015/01/15/against-dnssec/) misunderstand DNSSEC or are tirades about the governance structure of the traditional domain name system.  This post debunks popular DNSSEC FUD, outlines the security benefits of DNSSEC, and explain why DNSSEC is vital to decentralized DNS.
 
 DNSSEC is a Government Controlled PKI
 -------------------------------------
@@ -16,21 +14,29 @@ Gaddafi could have gotten a valid TLS certificate for Bit.ly without DNSSEC:
 2. Publish a [CNAME or TXT zone record to verify domain ownership][dcv].
 3. Switch the nameservers back.
 
-If anything, DNSSEC would allow one to prove that the `.ly` registry had published bogus DNS records.
+If anything, DNSSEC would allow one to prove that the `.ly` TLD had published bogus DNS records.
 
 The "government controlled PKI" criticism ignores the fact that **traditional TLDs are a government controlled naming system.**  This is much worse than a government controlled PKI because Gaddafi could have just taken over Bit.ly directly.
 
-The only way to escape governmental control is to use overlay networks, like Tor, and non-traditional TLDs, such as `.bit` and `.p2p`.  But even if you choose a domain that isn't controlled by a government, you still need DNSSEC to securely delegate to a nameserver.
+The only way to escape governmental control is to use overlay networks, like Tor, and non-traditional TLDs, such as `.bit` and `.p2p`.  But even if you choose a domain with a TLD that isn't controlled by a government, you still need DNSSEC to securely delegate to a nameserver and [to communicate application level cryptographic information](#dnssec-is-unnecessary).
 
 [dcv]: https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv&csrMD5=676710B77CC74AB8639E45B501A893B5&csrSHA1=B8C9AD5468AFE4496330B3A7B1B1DDD8391CD081
+
+DNSSEC Doesn't Protect Against MITM Attacks
+-------------------------------------------
+> DNSSEC doesn’t secure browser DNS lookups. ...a coffee-shop attacker would still be able to use DNS to man-in-the-middle browsers.
+
+**Computers are fast enough now that clients should perform validation locally.**
+
+While it was originally envisioned that DNSSEC validation would not occur locally, this antiquated deployment plan was created during the early 90's when personal computers couldn't handle the overhead.  Now virtually everyone agrees that clients should perform validation locally.  Doing so will defend against cache poisoning and MITM attacks.
 
 DANE vs Certificate Authorities
 -------------------------------
 **DANE is more secure than the traditional Certificate Authority system!**
 
-With DANE, you only have to trust ICANN, the country your TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).
+With DANE, you only have to trust ICANN, the country your TLD resides in, and your DNS service provider.  This is far from ideal, but the traditional CA system requires trusting all of those entities and [over 600 others](https://www.eff.org/observatory).  
 
-And even domains which use `.bit` or `.p2p` to bypass ICANN and third-party-trust still need DANE and TLSA to communicate valid TLS certificates.
+Even domains which use `.bit` to bypass third-party-trust will need DNSSEC to securely delegate to a nameserver and [communicate valid TLS certificates](#dnssec-is-unnecessary).
 
 DNSSEC vs Key Pinning, Triangulation, & DNSCurve
 ------------------------------------------------
@@ -38,7 +44,7 @@ DNSSEC vs Key Pinning, Triangulation, & DNSCurve
 
 **There are no serious alternatives to DNSSEC.** 
 
-There are no other proposals that offer what DNSSEC offers: a method for secure delegation of domains.  This means that the root authority can declare the valid public keys for a domain and for the domain owner to declare the valid public keys for any sub-domains.
+There are no other proposals that offer what DNSSEC offers: a method for secure delegation of domains.  This means that the root authority can declare the valid public keys for a domain and for the domain owner to declare the valid public keys for any subdomains.
 
 [DNSCurve](https://en.wikipedia.org/wiki/DNSCurve) (the proposal the system is referring to) primarily provides lookup privacy by encrypting lookups between the client and a DNS resolver.  It does not offer any workable method for the root authorities nor the domain owner to sign off on records they publish.  DNSCurve is also fully compatible with DNSSEC.
 
@@ -48,25 +54,11 @@ These proposals came to be seen as "alternatives" because their creators critici
 
 > ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries.
 
-DNS Based Authentication is Architecturally Unsound
----------------------------------------------------
-> A casual look at the last 20 years of security history backs this up: effective security is almost invariably application-level and receives no real support from the network itself.
+DNSSEC Bloats Record Sizes
+--------------------------
+**Using ECC, you can get records down to 512 bytes.**
 
-**Securing a lower level of the networking stack makes everything more secure.** 
-
-Not building encryption into the lower levels of the networking stack was a mistake and improving the security of DNS improves the security of everything that relies on it.  Take, for example, a service providers that offers a REST API and wants to ensure their clients only trust specific public keys.  They would have to build a custom library for every language **and** reimplement basic functionality in languages that do not support specifying TLS keys natively.
-
-DNSSEC also gives us a universal interface for communicating cryptographic information.  The [DNSSEC is Unnecessary](#dnssec-is-unnecessary) section outlines how this can be leveraged to drastically improve the security of the internet. 
-
->... security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet.
-
-You don't have to trust DNSSEC's default trust parameters, the validation logic is explicitly [left to the client system](https://www.ietf.org/rfc/rfc4033.txt),
-
-> ... authenticating both DNS keys and data is a matter of local policy, which may extend or even override the protocol extensions defined in this document set.
-
-DNSSEC will allow owners of a TLD and the domain name to publish verifiable DNS records and trusting those keys is a sane default.  However, the client can use [key pinning and triangulation](#dnssec-vs-key-pinning-triangulation--dnscurve) both at the application and DNS level to mitigate against attacks perpetrated by the governmental root zone authority, the gTLD operator, or ICANN itself.  As covered in the [DNSSEC is a government controlled PKI](#DNSSEC-is-a-Government-Controlled-PKI) section, a government controlled naming system allows governments to take control of the domain directly.
-
-Without DNSSEC, supporting `.bit` (a TLD beyond the control of any government) would require adding support to every application.  For example, adding browser support for HTTPS checking on `.bit` websites currently requires using undocumented API's that differ between browsers or resorting to hacks involving SOCKS proxies and messing with TLS certificates.
+The industry is already migrating to ECC and CloudFlare has been able to [reduce their average response size down to 512 bytes](https://blog.cloudflare.com/dnssec-done-right/), small enough to fit into a single packet.  CloudFlare's initial [experiments with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) found a single public validating resolver that didn't support ECC-based signatures.
 
 DNSSEC is Cryptographically Weak
 --------------------------------
@@ -76,7 +68,65 @@ DNSSEC is Cryptographically Weak
 
 1024 bit keys were chosen to reduce response sizes and are temporary.  The current threat model assumes that it would take a nation-state a year to factor a 1Kb key and the .com, .net, and .org ZSKs are rotated every 3 months.  And while we aren't privy to the NSA's budget, cracking a 1Kb key in under a year would probably cost tens of millions of dollars ... far more than hacking into a website's server directly or compromising one of [600+](https://www.eff.org/observatory) Certificate Authorities (who can produce a valid certificate for ANY domain).
 
-The industry is already migrating to ECC.  CloudFlare initial [experiments with ECC signatures](https://blog.cloudflare.com/dnssec-done-right/) found a single public validating resolver that didn't support ECC-based signatures.  DNSSEC could use some improvements in terms of algorithmic agility (like support of Ed25519) but it's by no means a show stopper.
+DNSSEC could use some improvements in terms of algorithmic agility (like support of Ed25519) but the industry is already [migrating to ECC](#dnssec-bloats-record-sizes).  Most DNSSEC deployments will offer the standard 128 bits of security.
+
+DNS Based Authentication is Architecturally Unsound
+---------------------------------------------------
+> A casual look at the last 20 years of security history backs this up: effective security is almost invariably application-level and receives no real support from the network itself.
+
+**Securing a lower level of the networking stack makes everything more secure.** 
+
+Not building encryption into the lower levels of the networking stack was a mistake and improving the security of DNS improves the security of everything that relies on it.  Take, for example, a service providers that offers a REST API and wants to ensure their clients only trust specific public keys.  They would have to build a custom library for every language **and** reimplement basic functionality in languages that do not support specifying TLS keys natively.
+
+DNSSEC also gives us a universal interface for communicating cryptographic information.  The [DNSSEC is Unnecessary](#dnssec-is-unnecessary) section outlines how this can be leveraged to drastically improve the security of our online communications. 
+
+>... security is about policy, and policy is about choices. DNSSEC tries to make a single set of choices for the entire Internet.
+
+DNSSEC will allow a TLD to delegate ownership of a domain by publishing the nameserver and public keys of the domain owner.  Any client that has the public keys of the TLD to can follow this chain of trust, and this a sane default security policy.  However, the validation logic is *explicitly* [left to the client system](https://www.ietf.org/rfc/rfc4033.txt),
+
+> ... authenticating both DNS keys and data is a matter of local policy, which may extend or even override the protocol extensions defined in this document set.
+
+The client can use [key pinning and triangulation](#dnssec-vs-key-pinning-triangulation--dnscurve) (both at the application and DNS level) to mitigate against attacks perpetrated by the governmental root zone authority, the gTLD operator, or ICANN itself.  As covered in the [DNSSEC is a government controlled PKI](#DNSSEC-is-a-Government-Controlled-PKI) section, DNSSEC only improves the security of a system that is already controlled by governmental authorities.  And even non-governmental TLDs, like `.bit`, need DNSSEC to securely delegate to nameservers and [communicate application level cryptographic information, such as an HTTPS certificate](#dnssec-is-unnecessary).
+
+DNSSEC is Unnecessary
+---------------------
+> All secure crypto on the Internet assumes that the DNS lookup from names to IP addresses are insecure. Securing those DNS lookups therefore enables no meaningful security. 
+
+**In reality, most online systems rely on the improbability and cost a network level MITM attacker.** 
+
+Cryptographic information, such as the hash of a program or the public keys for a virtual machine, is usually sourced from services that rely on DNS.  For example, SSH relies almost exclusively on the first connection to a server being correct and an attacker being unable to perpetuate a MITM attack against a given host.  Very few hosting providers will publish the public key and looking them up generally requires logging in over HTTPS.  
+
+Securing DNS will enhance the security of SSH, HTTPS, e-mail, and other protocols.  Using `.bit` or `.p2p`, you can chain islands of cryptography to a trust anchor beyond the control of any government.
+
+> The burden of proof should be on anyone suggesting we change a core Internet protocol.
+
+**MITM attacks a real problem and DNSSEC is vital even to systems beyond governmental control.**
+
+Moxie Marlinspike and other researchers have proven that MITM attacks which simply downgrade to HTTP have a 100% success rate.  MITM attacks by exit nodes on Tor are common enough that Facebook and Blockchain.info have setup .onion URLS.  A local DNSSEC validating resolvers would make most MITM attacks prohibitively expensive.
+
+In theory, key pinning and triangulation would protect against these attacks. However, HTTPS certificate pinning is implemented as a cookie (which the Tor Browser Bundle clears when it exits) and submitting certificates to an external server also represents a privacy leak.  And if a site using key pinning manages to lose their key, say through a failure of their cold storage system, their customers will be presented with a warning about the site being insecure for weeks or months.
+
+DNSSEC is also our only viable path for universal encryption of network communications.  The Let's Encrypt CA will cost hundreds of thousands of dollars per year to operate and will require site operators to sign up for and manually install their certificates on a yearly basis. DANE and TLSA reuse existing infrastructure, so large service providers like Dreamhost and CloudFlare to roll out encryption to their clients without having to pay a certificate authority.
+
+Beyond HTTPS, DNSSEC offers a universal interface for communicating cryptographic information to applications.  A hosting provider could mitigate against a MITM attack on the first SSH connection.  DNSCrypt would allow us to encrypt the connection at a lower level, ensuring every connection is protected by at least two layers of encryption!
+
+**DNSSEC is vital to decentralized DNS.**
+
+Namecoin's `.bit` is a TLD that shares codebase and miners with Bitcoin and is beyond the control of any central authority.  However, storing **all** DNS information in a blockchain will not scale – the blockchain should only store a valid nameserver and hashes of valid public keys.
+
+And without DNSSEC acting as an interface for application level cryptographic information, supporting secure connections to a `.bit` domain requires adding support to every application.  For example, adding browser support for HTTPS checking on `.bit` websites currently requires using undocumented API's that differ between browsers or resorting to hacks involving SOCKS proxies and messing with TLS certificates.
+
+The Best Alternative is to Do Nothing
+-------------------------------------
+> ... “Do nothing” is also a viable option; it’s what we’ve been doing for 20+ years.
+
+**A "do nothing" stance is reprehensible: it enables range of attacks against our civil liberties.**
+
+Doing *nothing* is not an option: an insecure domain name system undermines the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
+
+> A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
+
+Information security is about increasing the cost of an attack.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation, and encrypting lookups all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals* we can eliminate MITM attacks against the lay public and enable others to defend themselves from targeted attacks perpetrated by well-resourced of adversaries.
 
 DNSSEC is Complex
 -----------------
@@ -88,14 +138,6 @@ While we are sympathetic to technical challenges, any engineer worth their salt 
 
 Building on what we have is an order-of-magnitude easier than pushing for a clean slate solution.  We can improve tooling to make it easier and more foolproof to deploy, *and we will*.
 
-DNSSEC Doesn't Protect Against MITM Attacks
--------------------------------------------
-> DNSSEC doesn’t secure browser DNS lookups. ...a coffee-shop attacker would still be able to use DNS to man-in-the-middle browsers.
-
-**Computers are fast enough now that clients should perform validation locally.**
-
-While it was originally envisioned that DNSSEC validation would not occur locally, this antiquated deployment plan was created during the early 90's when personal computers couldn't handle the overhead.  Now virtually everyone agrees that clients should perform validation locally.  Doing so will defend against cache poisoning and MITM attacks.
-
 DANE is Slow
 ------------
 >... each extra lookup is more latency and another chance for packet loss to cause an expensive timeout and retransmit. – [Adam Langley](https://www.imperialviolet.org/2015/01/17/notdane.html) (a Google Chrome developer)
@@ -105,12 +147,6 @@ DANE is Slow
 DNS isn't a major source of latency because [80% of requests are cached](http://dankaminsky.com/2011/01/05/djb-ccc/#caching) and browsers [engage in DNS prefetching](https://www.chromium.org/developers/design-documents/dns-prefetching).  The DNS packet format allows submission of multiple requests in the same packet, so it can request the DNS and DANE record in the same request.
 
 But even if we ignore caching and assume that the DNS resolver doesn't supporting batching requests, local validation usually won't realistically incur additional latency.  A DNS resolver would dispatch the query for the DNS and DANE records at the same time. The only instance in which this would incur *additional* latency is if the lookup for the DNS record succeeded but DANE lookup failed.  Normally, these requests would be sent to the same authoritative server and occur over backbone connections and it is unlikely one request would fail while the other succeeded.
-
-DNSSEC Bloats Record Sizes
---------------------------
-**Using ECC, you can get records down to 512 bytes.**
-
-CloudFlare has been able to [reduce their average response size down to 512 bytes](https://blog.cloudflare.com/dnssec-done-right/), small enough to fit into a single packet.
 
 DNSSEC Leaks Information
 ------------------------
@@ -129,35 +165,3 @@ But a DNSSEC server can also tell a [white lie](https://blog.cloudflare.com/dnss
 **Bank of America shouldn't rely on security through obscurity for access control.**
 
 Techniques to prevent *trivial* zone enumeration (are **at best**) a convenient method for reducing the volume of misbehaving web crawlers and passive attacks.  The whole point of publishing a record to the **public** domain name system it to enable *anyone* to retrieve that record!  With or without DNSSEC, trying to "hide" `login.example.com` is a waste of time because it would be among the first domains an attacker guesses. Bank of America would be better off using a VPN.
-
-DNSSEC is Unnecessary
----------------------
-> All secure crypto on the Internet assumes that the DNS lookup from names to IP addresses are insecure. Securing those DNS lookups therefore enables no meaningful security. 
-
-**In reality, most online systems rely on the improbability and cost a network level MITM attacker.** 
-
-Cryptographic information, such as the hash of a program or the public keys for a virtual machine, is usually sourced from services that rely on DNS.  For example, SSH relies almost exclusively on the first connection to a server being correct and an attacker being unable to perpetuate a MITM attack against a given host.  Very few hosting providers will publish the public key and looking them up generally requires logging in over HTTPS.  
-
-Securing DNS will enhance the security of SSH, HTTPS, e-mail, and other protocols.  Using `.bit` or `.p2p`, you can chain islands of cryptography to a trust anchor beyond the control of any government.
-
-> The burden of proof should be on anyone suggesting we change a core Internet protocol.
-
-Moxie Marlinspike and other researchers have proven that MITM attacks which simply downgrade to HTTP have a 100% success rate.  MITM attacks by exit nodes on Tor are common enough that Facebook and Blockchain.info have setup .onion URLS.  A local DNSSEC validating resolvers would make most MITM attacks prohibitively expensive.
-
-In theory, key pinning and triangulation would protect against these attacks. However, HTTPS certificate pinning is implemented as a cookie (which the Tor Browser Bundle clears when it exits) and submitting certificates to an external server also represents a privacy leak.  And if a site using key pinning manages to lose their key, say through a failure of their cold storage system, their customers will be presented with a warning about the site being insecure for weeks or months.
-
-DNSSEC is also our only viable path for universal encryption of network communications.  The Let's Encrypt CA will cost hundreds of thousands of dollars per year to operate and will require site operators to sign up for and manually install their certificates on a yearly basis. DANE and TLSA reuse existing infrastructure, so large service providers like Dreamhost and CloudFlare to roll out encryption to their clients without having to pay a certificate authority.
-
-Beyond HTTPS, DNSSEC offers a universal interface for communicating cryptographic information to applications.  A hosting provider could mitigate against a MITM attack on the first SSH connection.  DNSCrypt would allow us to encrypt the connection at a lower level, ensuring every connection is protected by at least two layers of encryption!
-
-The Best Alternative is to Do Nothing
--------------------------------------
-> ... “Do nothing” is also a viable option; it’s what we’ve been doing for 20+ years.
-
-**A "do nothing" stance is reprehensible: it enables range of attacks against our civil liberties.**
-
-Doing *nothing* is not an option: an insecure domain name system undermines the security of the internet itself.  While an imperfect standard, DNSSEC will put an end to a range of attacks and make others more costly.
-
-> A special ring of Robot Hell is reserved for anti-NSA features that admit to feasible but complicated or costly attacks.
-
-Information security is about increasing the cost of an attack.  DNSSEC makes many attacks infeasible for all but the most elite and well-resourced of attackers.   Other proposals such as key pinning, triangulation, and encrypting lookups all admit to "feasible but complicated or costly attacks."  Even Namecoin, which powers `.bit` and is based on Bitcoin, cannot protect against a local machine that has been compromised.  It is our hope that *through a combination of these proposals* we can eliminate MITM attacks against the lay public and enable others to defend themselves from targeted attacks perpetrated by well-resourced of adversaries.
