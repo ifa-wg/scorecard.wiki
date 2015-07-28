@@ -30,6 +30,22 @@ DNSSEC Doesn't Protect Against MITM Attacks
 
 While it was originally envisioned that DNSSEC validation would not occur locally, this antiquated deployment plan was created during the early 90's when personal computers couldn't handle the overhead.  Now virtually everyone agrees that clients should perform validation locally.  Doing so will defend against cache poisoning and MITM attacks.
 
+There are Better Alternatives to DNSSEC
+---------------------------------------
+> There are better DNS security proposals circulating already. They tend to start at the browser and work their way back to the roots.  Support those proposals, and keep DNSSEC code off your servers.
+
+**There are no serious alternatives to DNSSEC.** 
+
+There are no other proposals that offer what DNSSEC is designed for: a method for secure delegation of domains.  This means that the root authority can declare the valid public keys for a domain and for the domain owner to declare the valid public keys for any subdomains.  The three proposals most commonly cited as "alternatives" to DNSSEC (DNSCurve, key pinning, and triangulation) are almost entirely unrelated to this core functionality.
+
+[DNSCurve](https://en.wikipedia.org/wiki/DNSCurve) (the proposal the system is referring to) primarily provides lookup privacy by encrypting lookups between the client and a DNS resolver.  This is not a bad idea but it does not offer any workable method for root authorities or domain owners to sign the records they publish.  DNSCurve is also fully compatible with DNSSEC.
+
+[Key pinning](https://tack.io/) simply means that a client relies on credential information provided by the first connection, just like SSH.  Marlinspike's [Convergence](https://convergence.io) uses triangulation to enable a client to check with other peers to ensure that the same cryptographic information is being presented to everyone and is a form of WoT.  As explained in [DNSSEC vs Key Pinning & Triangulation](#DNSSEC-vs-Key-Pinning-&-Triangulation) DNSSEC doesn't interfere with HTTPS level implementation of these techniques and a local DNSSEC validating resolver could employ these techniques as well.
+
+These proposals came to be seen as "alternatives" because their creators criticized the use of government controlled TLDs as a trust anchor when they introduced their proposals.  However, as covered in the [DNSSEC is a government controlled PKI](#DNSSEC-is-a-Government-Controlled-PKI) section, signing of domains not only improves the security of sites using traditional TLDs, it's also required by TLDs that are beyond governmental control, such as `.bit` and `.p2p`.  Thus **none of these proposals constitute a valid "alternative" to DNSSEC.**  As Kaminsky [states in his rebuttal of DJB's talk on CurveCP and DNSCurve](http://dankaminsky.com/2011/01/05/djb-ccc/),
+
+> ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries.
+
 DANE vs Certificate Authorities
 -------------------------------
 **DANE is more secure than the traditional Certificate Authority system!**
@@ -38,21 +54,18 @@ With DANE, you only have to trust ICANN, the country your TLD resides in, and yo
 
 Even domains which use `.bit` to bypass third-party-trust will need DNSSEC to securely delegate to a nameserver and [communicate valid TLS certificates](#dnssec-is-unnecessary).
 
-DNSSEC vs Key Pinning, Triangulation, & DNSCurve
-------------------------------------------------
-> There are better DNS security proposals circulating already. They tend to start at the browser and work their way back to the roots.  Support those proposals, and keep DNSSEC code off your servers.
+DNSSEC vs Key Pinning & Triangulation
+-------------------------------------
+**Both Techniques can be Applied to DNSSEC* 
 
-**There are no serious alternatives to DNSSEC.** 
+[Key pinning](https://tack.io/) simply means that a client relies on credential information provided by the first connection.  Marlinspike's [Convergence](https://convergence.io) enables a client to triangulate public key information by checking with peers to ensure that the same cryptographic information is being presented to everyone.  Forms of key pinning and triangulation have been around since the inception of public key cryptography and can be found in SSH and GPG's WoT.  DNSSEC does not interfere with their use at the application level (such as SSH and HTTPS) and both techniques could be employed by local validating DNSSEC resolvers and public DNS servers.
 
-There are no other proposals that offer what DNSSEC offers: a method for secure delegation of domains.  This means that the root authority can declare the valid public keys for a domain and for the domain owner to declare the valid public keys for any subdomains.
+Key pinning is not without downsides and the HTTPS implementation severely limits the protection it offers.  Since key pinning (and HSTS) can be used as a super cookie, the Tor Browser Bundle clears this information when it quits.  Thus Tor clients are only protected on their first connection if the website is in Firefox's preload list ... but this list can be used to pinpoint Tor versions, so it is unclear how often it will be updated.  A local validating DNS resolver capable of checking the TLS fingerprints in the DNS record would protect against malicious exit nodes.
 
-[DNSCurve](https://en.wikipedia.org/wiki/DNSCurve) (the proposal the system is referring to) primarily provides lookup privacy by encrypting lookups between the client and a DNS resolver.  It does not offer any workable method for the root authorities nor the domain owner to sign off on records they publish.  DNSCurve is also fully compatible with DNSSEC.
+Another problem with key pinning is that it leaves little recourse if the master key is lost, say through a failure of their cold-storage system.  Visitors of the site would be presented with a scary warning screen for months after the switch.  DANE/TLSA significantly reduces the need for key pinning because it allows the DNS record to specify a specific public key and [reduces the number of trusted entities from 600 to 3](#dane-vs-certificate-authorities).
 
-[Key pinning](https://tack.io/) simply means that a client relies on credential information provided by the first connection, just like SSH.  Marlinspike's [Convergence](https://convergence.io) uses triangulation to enable a client to check with other peers to ensure that the same cryptographic information is being presented to everyone and is a form of WoT.  Forms of key pinning and triangulations have been around since the inception of public key cryptography.  DNSSEC does not interfere with their use at the application level (such as SSH and HTTPS) and both techniques could be employed by local validating DNSSEC resolvers and public DNS servers.  Indeed, a public DNS resolver could enforce such protections for all of their clients; preventing ICANN, the TLD, or a DNS service provider from surreptitiously targeting specific users.
+Despite these shortcomings, key pinning and triangulation are powerful techniques which could be employed to defend against security issues with ICANN, TLDs, registrars, and DNS service providers.  Public DNS resolvers (such as OpenDNS and Google) could detect and even mitigate attacks perpetrated by malicious or compromised TLD operators – such as temporarily altering MX records to intercept email for a short period of time.  They could also enforce key pinning by sending a warning along with the records –  
 
-These proposals came to be seen as "alternatives" because their creators criticized the use of government controlled TLDs as a trust anchor when they introduced their proposals.  However, as covered in the [DNSSEC is a government controlled PKI](#DNSSEC-is-a-Government-Controlled-PKI) section, signing of domains not only improves the security of sites using traditional TLDs, it's also required by TLDs that are beyond governmental control, such as `.bit` and `.p2p`.  Thus **none of these proposals constitute a valid "alternative" to DNSSEC.**  As Kaminsky [states in his rebuttal of DJB's talk on CurveCP and DNSCurve](http://dankaminsky.com/2011/01/05/djb-ccc/),
-
-> ... this is essentially a walk of Zooko’s Triangle, and does not represent an effective or credible solution to what we’ve learned is the hardest problem at the intersection of security and cryptography: Key Management. I conclude by pointing out that DNSSEC does indeed contain a coherent, viable approach to key management across organizational boundaries.
 
 DNSSEC Bloats Record Sizes
 --------------------------
